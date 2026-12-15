@@ -21,6 +21,20 @@
   background-color: var(--modal-background);
 }
 
+body.theme-light .prompt {
+  background-color: var(--background-primary-alt);
+  border-color: #ddd;
+}
+
+body.theme-light .prompt-results .suggestion-item {
+  border: 1px solid transparent;
+}
+
+body.theme-light .prompt-results .suggestion-item:not(.is-selected, :hover) {
+  background-color: #fafafa;
+  border-color: #fefefe #e5e5e5 #e5e5e5 #eee;
+}
+
 .modal-title,
 .setting-item-name {
   color: var(--text-normal);

@@ -1,12 +1,25 @@
-.markdown-rendered a,
-.markdown-rendered .internal-link,
-.markdown-source-view .cm-link,
-.markdown-source-view .cm-hmd-internal-link,
-.markdown-source-view .cm-url {
+body.quartzflow-bold-links {
+  --link-weight: 700;
+}
+
+.markdown-rendered :is(.internal-link, .external-link) {
   color: var(--link-color);
-  font-weight: var(--link-weight);
-  text-decoration: none;
+  font-weight: var(--link-weight, inherit);
   padding-inline: 2px;
+  text-decoration-line: var(--link-decoration);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+
+.markdown-rendered :is(h2, h3),
+.markdown-source-view :is(.HyperMD-header-2, .HyperMD-header-3) {
+  --link-color: var(--quartzflow-heading-link);
+  --link-external-color: var(--quartzflow-heading-link);
+}
+
+.markdown-rendered .internal-link.is-unresolved {
+  text-decoration-line: underline;
 }
 
 /* Bold text inside a link keeps the link's color in both modes. */
@@ -14,12 +27,15 @@
   color: inherit;
 }
 
-.markdown-rendered a:hover,
-.markdown-rendered .internal-link:hover,
-.markdown-source-view .cm-link:hover,
-.markdown-source-view .cm-hmd-internal-link:hover {
+.markdown-rendered :is(.internal-link, .external-link):is(:hover, :focus-visible) {
   color: var(--link-color-hover);
-  text-decoration: underline;
+  text-decoration-line: underline;
+}
+
+.markdown-rendered :is(.internal-link, .external-link, a.tag):focus-visible {
+  outline: 2px solid var(--background-modifier-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
 }
 
 /* Reserve the icon width plus a half-em gap after the label. */
@@ -36,15 +52,14 @@
   background-position: left center;
 }
 
-.markdown-rendered .tag,
-.markdown-source-view .cm-hashtag {
+.markdown-rendered a.tag {
   color: var(--tag-color);
   background: var(--tag-background);
-  border-radius: var(--radius-s);
-  padding: 1px 6px;
+  border-radius: var(--tag-radius);
+  padding: var(--tag-padding-y) var(--tag-padding-x);
   text-decoration: none;
 }
 
-.markdown-rendered .tag:hover {
+.markdown-rendered a.tag:is(:hover, :focus-visible) {
   background: var(--tag-background-hover);
 }

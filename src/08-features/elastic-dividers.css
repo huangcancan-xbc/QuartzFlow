@@ -10,6 +10,8 @@
   }
 
   body.quartzflow-elastic-dividers .workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-leaf-resize-handle.quartzflow-elastic-active {
+    /* Hide the straight divider at once so it never trails the moving curve. */
+    transition: none;
     overflow: visible;
     background-color: transparent;
     border-color: transparent;

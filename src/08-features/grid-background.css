@@ -2,33 +2,44 @@
    QuartzFlow GRID BACKGROUND
    ============================================================ */
 
-body {
-  --quartzflow-grid-size: 20px;
-}
+@media screen {
+  body {
+    --quartzflow-grid-cell: clamp(8px, var(--quartzflow-grid-size, 20px), 64px);
+    --quartzflow-grid-ink: rgb(60 10 30 / clamp(0%, var(--quartzflow-grid-light-opacity, 4%), 100%));
+  }
 
-body.theme-light {
-  --quartzflow-grid-color: 60, 10, 30;
-  --quartzflow-grid-opacity: 0.04;
-}
+  body.theme-dark {
+    --quartzflow-grid-ink: rgb(255 255 255 / clamp(0%, var(--quartzflow-grid-dark-opacity, 5.5%), 100%));
+  }
 
-body.theme-dark {
-  --quartzflow-grid-color: 255, 255, 255;
-  --quartzflow-grid-opacity: 0.055;
-}
+  /* A shared origin keeps the lines continuous across adjoining panes. */
+  body.quartzflow-grid-all:not(.is-mobile) {
+    --quartzflow-grid-attachment: fixed;
+  }
 
-.workspace-leaf-content[data-type="markdown"] .view-content,
-.markdown-reading-view,
-.markdown-source-view.mod-cm6 .cm-scroller {
-  background-image: linear-gradient(
-      90deg,
-      rgba(var(--quartzflow-grid-color), var(--quartzflow-grid-opacity)) 3%,
-      transparent 0
-    ),
-    linear-gradient(
-      1turn,
-      rgba(var(--quartzflow-grid-color), var(--quartzflow-grid-opacity)) 3%,
-      transparent 0
-    );
-  background-size: var(--quartzflow-grid-size) var(--quartzflow-grid-size);
-  background-position: 50% 30%;
+  /* Without Style Settings, preserve Escook's single layer on the note.
+     Never paint nested editors, embeds or a Canvas card. */
+  :where(body:not(.quartzflow-no-grid, .quartzflow-grid-headings, .quartzflow-grid-header, .quartzflow-grid-sidebars)
+    .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view) > .markdown-preview-view,
+  :where(body:not(.quartzflow-no-grid, .quartzflow-grid-headings, .quartzflow-grid-header, .quartzflow-grid-sidebars)
+    .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor) > .cm-scroller,
+  :where(body.quartzflow-grid-headings .workspace-leaf-content[data-type="markdown"] > .view-content)
+    :is(.inline-title, .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6), .cm-content > .HyperMD-header):not(:where(.markdown-embed *, .canvas-node *)),
+  :where(body:is(.quartzflow-grid-header, .quartzflow-grid-document-header, .quartzflow-grid-all))
+    :is(.workspace-tab-header-container, .view-header, body:not(.is-hidden-frameless) > .titlebar),
+  :where(body:is(.quartzflow-grid-sidebars, .quartzflow-sidebar-grid, .quartzflow-grid-all)
+    :is(.mod-left-split, .mod-right-split) .workspace-leaf-content:not([data-type="markdown"], [data-type="canvas"])) >
+    :is(.view-content, .nav-files-container, .nav-header),
+  :where(body:is(.quartzflow-grid-sidebars, .quartzflow-sidebar-grid, .quartzflow-grid-all))
+    :is(.workspace-ribbon, .workspace-sidedock-vault-profile),
+  :where(body.quartzflow-grid-all) :is(.status-bar, .workspace-leaf-content[data-type="empty"] > .view-content) {
+    /* Bound the stroke too so that small cells stay visible and large
+       cells don't turn the lines into broad stripes. */
+    background-image:
+      linear-gradient(90deg, var(--quartzflow-grid-ink) clamp(0.6px, 3%, 1px), transparent 0),
+      linear-gradient(1turn, var(--quartzflow-grid-ink) clamp(0.6px, 3%, 1px), transparent 0);
+    background-size: var(--quartzflow-grid-cell) var(--quartzflow-grid-cell);
+    background-position: 50% 30%;
+    background-attachment: var(--quartzflow-grid-attachment, scroll);
+  }
 }

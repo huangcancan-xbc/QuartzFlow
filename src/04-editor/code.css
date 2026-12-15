@@ -1,96 +1,102 @@
-/* ============================================================
-   RICH MARKDOWN COMPONENTS
-   ============================================================ */
+/* Escook sets inline code in the text face and fenced code in monospace.
+   Leave the CM6 backticks, syntax runs and background layers to the editor. */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian :where(.cm-line:not(.HyperMD-codeblock)) span.cm-inline-code {
+  font-family: var(--font-text);
+}
 
-.markdown-rendered code,
-.markdown-source-view .cm-inline-code,
-.markdown-source-view .cm-hmd-codeblock,
-.cm-s-obsidian span.cm-inline-code {
+.markdown-rendered :not(pre) > code {
   margin-inline: 2px;
   padding: 2px 4px;
-  border-radius: var(--radius-s);
-  font-family: var(--font-monospace);
-  font-size: 0.9em;
-  color: var(--code-normal);
-  background-color: var(--code-background);
+  border-radius: 2px;
 }
 
 .markdown-rendered pre,
-.markdown-source-view.mod-cm6 .HyperMD-codeblock,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  --code-normal: var(--text-normal);
   font-family: var(--font-monospace);
-  font-size: 0.9em;
-  line-height: 2;
+  font-size: var(--code-size);
+  line-height: 1.55;
   color: var(--code-normal);
-  background-color: var(--code-background);
 }
 
 .markdown-rendered pre {
   position: relative;
-  margin: 0.8rem 0;
-  padding: 2.4rem 1rem 1rem;
-  border: 1px solid var(--quartzflow-border-subtle);
-  border-radius: var(--quartzflow-radius-code);
-  box-shadow: 0 0 8px rgba(var(--quartzflow-shadow-color), var(--quartzflow-code-shadow-alpha));
-  overflow: auto;
-}
-
-.markdown-rendered pre::before,
-.markdown-rendered pre::after,
-.markdown-rendered pre code::before {
-  content: "";
-  position: absolute;
-  top: 0.8rem;
-  display: block;
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 50%;
-  box-shadow: 0 0 5px rgba(var(--quartzflow-shadow-color), 0.24);
-}
-
-.markdown-rendered pre::before {
-  left: 1rem;
-  background-color: var(--quartzflow-red);
-}
-
-.markdown-rendered pre::after {
-  left: 2.2rem;
-  background-color: var(--quartzflow-yellow);
-}
-
-.markdown-rendered pre code::before {
-  left: 3.4rem;
-  background-color: var(--quartzflow-green);
-}
-
-body.quartzflow-no-code-dots .markdown-rendered pre {
-  padding-top: 1rem;
-}
-
-body.quartzflow-no-code-dots .markdown-rendered pre::before,
-body.quartzflow-no-code-dots .markdown-rendered pre::after,
-body.quartzflow-no-code-dots .markdown-rendered pre code::before {
-  display: none;
+  margin-block: 0.8rem;
+  padding: 0.85em 1em;
+  background-color: var(--code-background);
+  border-radius: var(--code-radius);
+  white-space: var(--code-white-space, pre-wrap);
+  overflow-x: auto;
 }
 
 .markdown-rendered pre code {
   display: block;
-  margin: 0;
   padding: 0;
+  border: 0;
   background: transparent;
-  border-radius: 0;
   color: inherit;
-  font-size: inherit;
+  font: inherit;
 }
 
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
-  border-top-left-radius: var(--quartzflow-radius-code);
-  border-top-right-radius: var(--quartzflow-radius-code);
-  padding-top: 0.8rem;
+/* Prism in reading view and CodeMirror in the editor use different names. */
+.markdown-rendered pre :is(.token.url, .token.attr-value),
+.cm-s-obsidian .HyperMD-codeblock span.cm-link {
+  --link-external-color: var(--code-string);
+  color: var(--code-string);
 }
 
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
-  border-bottom-left-radius: var(--quartzflow-radius-code);
-  border-bottom-right-radius: var(--quartzflow-radius-code);
-  padding-bottom: 0.8rem;
+.markdown-rendered pre .token.attr-name,
+.cm-s-obsidian .HyperMD-codeblock span.cm-attribute {
+  color: var(--code-property);
+}
+
+body.theme-light .markdown-rendered pre .token.tag > .token.punctuation,
+body.theme-light .cm-s-obsidian .HyperMD-codeblock span.cm-tag {
+  color: var(--code-tag);
+}
+
+/* Full note blocks use the original CodeMirror rhythm. Keep the compact
+   defaults above for every embedded view, including the Canvas editor. */
+:where(.markdown-reading-view) .markdown-rendered pre:not(:where(.markdown-embed *, .canvas-node *)),
+.view-content > .markdown-source-view.mod-cm6:not(.mod-inside-iframe) .cm-line.HyperMD-codeblock {
+  font-size: 0.9375em;
+  line-height: 2rem;
+}
+
+/* In a numbered tutorial the host otherwise removes all space between a
+   list instruction and its fenced example. */
+.markdown-reading-view > .markdown-rendered li > pre {
+  margin-block: 0.8rem;
+}
+
+@media screen {
+  :where(.markdown-reading-view) .markdown-rendered pre:not(:where(.markdown-embed *, .canvas-node *, .print *)) {
+    border: 1px solid var(--quartzflow-code-border);
+    padding: 1rem;
+    box-shadow: 0 0 3px rgba(var(--quartzflow-shadow-color), var(--quartzflow-code-shadow-alpha));
+  }
+
+  /* Only regular Live Preview fences have room for the window controls.
+     Source mode, quoted code and list markers retain native geometry. */
+  body:not(.quartzflow-no-code-dots, .print) {
+    & .markdown-reading-view .markdown-rendered pre:not(:where(.markdown-embed *, .canvas-node *)),
+    & .view-content > .markdown-source-view.is-live-preview:not(.mod-inside-iframe) .cm-line.HyperMD-codeblock-begin:not(.HyperMD-list-line, .HyperMD-quote) {
+      padding-block-start: 2rem;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0.7rem;
+        left: 1.2rem;
+        width: 0.9rem;
+        height: 0.9rem;
+        border-radius: 50%;
+        background: var(--quartzflow-red);
+        box-shadow: 1.3rem 0 var(--quartzflow-yellow), 2.6rem 0 var(--quartzflow-green);
+        filter: drop-shadow(0 0 2.5px rgba(var(--quartzflow-shadow-color), 0.2));
+        pointer-events: none;
+      }
+    }
+  }
 }

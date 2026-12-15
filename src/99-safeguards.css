@@ -2,34 +2,15 @@
    FINAL SAFEGUARDS
    ============================================================ */
 
-body.theme-light {
-  --h1-color: #000000;
-  --h2-color: #000000;
-  --h3-color: #000000;
-  --h4-color: #000000;
-  --h5-color: #000000;
-  --h6-color: #777777;
-}
+/* Obsidian zeroes the first block's margin after its virtual scroll
+   spacer or inline title. Escook keeps that space inside #write. */
+.markdown-reading-view > .markdown-rendered > .markdown-preview-section >
+  :is(.markdown-preview-pusher, .mod-ui) + div:not(.mod-ui) {
+  & > :is(h1, h2, h3, h4, h5, h6):first-child {
+    margin-block-start: var(--heading-spacing);
+  }
 
-body.theme-dark {
-  --h1-color: var(--quartzflow-dark-heading-color, #b8c2cf);
-  --h2-color: var(--quartzflow-dark-heading-color, #b8c2cf);
-  --h3-color: var(--quartzflow-dark-heading-color, #b8c2cf);
-  --h4-color: var(--quartzflow-dark-heading-color, #b8c2cf);
-  --h5-color: var(--quartzflow-dark-heading-color, #b8c2cf);
-  --h6-color: var(--text-muted);
-}
-
-.is-flashing {
-  background-color: color-mix(in srgb, var(--interactive-accent) 22%, transparent);
-}
-
-::selection {
-  background-color: color-mix(in srgb, var(--interactive-accent) 32%, transparent);
-}
-
-.print .markdown-rendered,
-.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
-.markdown-source-view.mod-cm6.is-readable-line-width .cm-content {
-  max-width: var(--quartzflow-reading-width);
+  & > :is(ul, ol):first-child {
+    margin-block-start: 30px;
+  }
 }

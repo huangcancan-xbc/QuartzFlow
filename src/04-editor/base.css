@@ -2,63 +2,94 @@
    MARKDOWN CONTENT
    ============================================================ */
 
-.markdown-reading-view,
-.markdown-source-view,
+/* Escook's #write margins belong to the page, never to the sizer shared
+   with Canvas, hover previews and embedded notes. */
+body:not(.is-mobile) .workspace-leaf-content[data-type="markdown"] > .view-content {
+  /* Typora's 1100px #write includes its padding. Obsidian limits the
+     inner sizer after applying the page margins on its parent. */
+  --quartzflow-page-inset: 30px;
+  --file-margins: 20px var(--quartzflow-page-inset) 100px;
+  --file-line-width: calc(var(--quartzflow-reading-width) - 2 * var(--quartzflow-page-inset));
+}
+
 .markdown-preview-view,
-.markdown-rendered,
-.cm-editor {
-  font-family: var(--font-text);
-  color: var(--text-normal);
+.markdown-source-view.mod-cm6 {
   -webkit-font-smoothing: antialiased;
+  letter-spacing: 0;
 }
 
-.markdown-preview-sizer,
-.markdown-source-view.mod-cm6 .cm-contentContainer,
-.markdown-source-view.mod-cm6 .cm-content {
-  max-width: var(--quartzflow-reading-width);
-}
-
-.markdown-preview-sizer {
-  margin: 0 auto;
-  padding: var(--quartzflow-content-padding-y) var(--quartzflow-content-padding-x) 100px;
-}
-
-.markdown-source-view.mod-cm6 .cm-scroller {
-  font-family: var(--font-text);
-  line-height: var(--line-height-normal);
-}
-
-.markdown-source-view.mod-cm6 .cm-content {
-  margin: 0 auto;
-  padding: var(--quartzflow-content-padding-y) var(--quartzflow-content-padding-x) 100px;
-}
-
-.markdown-rendered p,
-.markdown-rendered ul,
-.markdown-rendered ol,
-.markdown-rendered dl,
-.markdown-rendered table,
-.markdown-rendered blockquote,
-.markdown-source-view.mod-cm6 .cm-line {
-  line-height: var(--line-height-normal);
+/* Typora's plain source editor uses the same face as fenced code. */
+.view-content > .markdown-source-view.mod-cm6:not(.is-live-preview, .mod-inside-iframe) > .cm-editor > .cm-scroller {
+  --font-text: var(--font-monospace);
+  font-family: var(--font-monospace);
 }
 
 .markdown-rendered p {
   word-spacing: 0.05rem;
 }
 
-.markdown-rendered li > ul,
-.markdown-rendered li > ol {
-  margin-block: 0;
+.markdown-reading-view > .markdown-rendered {
+  --list-spacing: 0;
+  --list-marker-color: var(--text-normal);
 }
 
-.markdown-rendered strong,
-.markdown-source-view .cm-strong {
-  font-weight: 700;
+.markdown-reading-view > .markdown-rendered :is(ul, ol) > li {
+  margin-inline-start: var(--list-indent);
+}
+
+.markdown-rendered li.task-list-item > .task-list-item-checkbox,
+.markdown-rendered li.task-list-item > p > .task-list-item-checkbox {
+  margin-inline-start: -1.3em;
+}
+
+.markdown-rendered ol > li {
+  text-indent: 0.5rem;
+}
+
+.markdown-rendered ol > li > :is(ul, ol, pre, blockquote, table) {
+  text-indent: 0;
+}
+
+.markdown-rendered dl {
+  margin-block: var(--p-spacing);
+}
+
+.markdown-rendered strong {
   padding-inline: 1px;
 }
 
-.markdown-rendered em,
-.markdown-source-view .cm-em {
+.markdown-rendered em {
   padding-inline: 2px 5px;
+}
+
+.markdown-rendered del {
+  padding: 1px 2px;
+}
+
+@media print {
+  html {
+    font-size: 13px;
+  }
+
+  .markdown-preview-view {
+    --font-preferred-size: 13px;
+    --table-text-size: 13px;
+    --table-header-size: 13px;
+    font-size: 13px;
+  }
+
+  .markdown-rendered :is(table, pre) {
+    break-inside: avoid;
+  }
+
+  .markdown-rendered .el-table,
+  .markdown-rendered pre {
+    overflow: visible;
+  }
+
+  .markdown-rendered pre,
+  .markdown-rendered pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 }

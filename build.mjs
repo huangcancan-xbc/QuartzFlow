@@ -4,6 +4,7 @@
 //   node build.mjs --watch                        rebuild on any src change
 //   node build.mjs --deploy --vault="<vault dir>" build + copy theme.css into <vault dir>/.obsidian/themes/QuartzFlow/
 //   node build.mjs --deploy                       same, reading the vault path from the .vault file at repo root
+//   node build.mjs --deploy --use-vault-gilroy    use the vault's existing Gilroy font only in its installed CSS
 import { readdirSync, readFileSync, writeFileSync, statSync, watch, copyFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,9 +25,20 @@ function collect(dir) {
 
 function deploy(vault) {
   const dest = join(vault, ".obsidian", "themes", "QuartzFlow");
-  mkdirSync(dest, { recursive: true });
-  copyFileSync(OUT, join(dest, "theme.css"));
-  console.log(`[deploy] copied theme.css -> ${dest}`);
+  const installed = join(dest, "theme.css");
+  if (process.argv.includes("--use-vault-gilroy")) {
+    // Some older installations have this font. Keep it out of the release.
+    const font = readFileSync(join(dest, "fonts", "gilroy-400-full.woff2"));
+    if (font.toString("ascii", 0, 4) !== "wOF2" || font.length < 48 || font.readUInt32BE(8) !== font.length) {
+      throw new Error("笔记库中的 Gilroy 字体不是有效的 WOFF2 文件");
+    }
+    const face = `@font-face { font-family: Gilroy; font-weight: 400; src: url("data:font/woff2;base64,${font.toString("base64")}") format("woff2"); }`;
+    writeFileSync(installed, readFileSync(OUT, "utf8") + "\n" + face + "\n");
+  } else {
+    mkdirSync(dest, { recursive: true });
+    copyFileSync(OUT, installed);
+  }
+  console.log(`[deploy] installed theme.css -> ${dest}`);
 }
 
 const MIME = { woff2: "font/woff2", woff: "font/woff" };

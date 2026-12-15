@@ -1,3 +1,7 @@
+body.theme-light.mod-macos .menu {
+  --background-modifier-hover: #e6f0fe;
+}
+
 .suggestion-item,
 .menu-item,
 .prompt-results .suggestion-item {

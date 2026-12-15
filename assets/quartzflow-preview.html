@@ -10,11 +10,22 @@
   <style>
     * { box-sizing: border-box; }
     html { font-size: 16px; }
-    body { margin: 0; }
+    body {
+      margin: 0;
+      --font-text: var(--font-text-theme);
+      --font-interface: var(--font-interface-theme);
+      --font-monospace: var(--font-monospace-theme);
+    }
     p { margin: .7em 0; }
     h1,h2,h3,h4 { margin: 0; }
+    h1 { font-size: var(--h1-size); line-height: var(--h1-line-height); color: var(--h1-color); }
+    h2 { font-size: var(--h2-size); line-height: var(--h2-line-height); color: var(--h2-color); }
+    h3 { font-size: var(--h3-size); line-height: var(--h3-line-height); color: var(--h3-color); }
+    h4 { font-size: var(--h4-size); line-height: 1.4; color: var(--h4-color); }
+    .markdown-preview-view { font-family: var(--font-text); line-height: var(--line-height-normal); color: var(--text-normal); }
+    blockquote { border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color); background: var(--blockquote-background-color); }
     blockquote p { margin: 0; }
-    pre { white-space: pre-wrap; }
+    pre { --code-white-space: pre-wrap; }
     strong { color: var(--bold-color, inherit); }
     .nav-file-title,.nav-folder-title { display: flex; align-items: center; }
     .tree-item-self { position: relative; display: flex; align-items: center; }
@@ -30,7 +41,6 @@
       --nav-item-background-active: var(--quartzflow-active-bg);
       --quartzflow-font-text: 'Microsoft YaHei', 'PingFang SC', sans-serif;
       --quartzflow-font-interface: 'Microsoft YaHei', 'PingFang SC', sans-serif;
-      --quartzflow-font-code: 'Roboto Mono', Consolas, 'Microsoft YaHei', monospace;
       font-family: var(--font-interface);
     }
     .poster { width: 1600px; padding: 38px 40px 26px; background: #f3f3ef; color: #20272b; }
@@ -57,7 +67,7 @@
     .icon { width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6;
       stroke-linecap: round; stroke-linejoin: round; color: var(--text-muted); }
     .selected-icon { background: var(--background-modifier-hover); border-radius: 5px; padding: 5px; width: 29px; height: 29px; }
-    .panes { display: grid; grid-template-columns: 42px 240px minmax(0, 1fr) 265px; height: 883px; }
+    .panes { display: grid; grid-template-columns: 42px 240px minmax(0, 1fr) 265px; height: 963px; }
     .ribbon { display: flex; flex-direction: column; gap: 22px; padding: 20px 11px; border-right: 1px solid var(--quartzflow-border); }
     .ribbon .bottom { margin-top: auto; }
     .explorer { border-right: 1px solid var(--quartzflow-border); display: flex; flex-direction: column; min-width: 0; }
@@ -74,6 +84,7 @@
     .doc-tools .breadcrumb { color: var(--text-faint); }
     .doc-tools .breadcrumb span { color: var(--text-muted); }
     .reading { flex: 1; min-height: 0; overflow: hidden; }
+    .reading .markdown-reading-view, .reading .markdown-preview-view { height: 100%; }
     .article { padding: 22px 49px 20px; }
     .article p { margin: .55em 0; }
     .article blockquote p { margin: 0; }
@@ -157,7 +168,7 @@
         </aside>
         <section class="document workspace-leaf-content" data-type="markdown">
           <div class="doc-tools view-header"><div class="group"><svg class="icon"><use href="#arrow"/></svg><svg class="icon" style="transform:rotate(180deg);opacity:.4"><use href="#arrow"/></svg></div><div class="breadcrumb">写作 <span> / 把灵感写成作品</span></div><div class="group"><svg class="icon"><use href="#book"/></svg><svg class="icon"><use href="#more"/></svg></div></div>
-          <div class="reading markdown-reading-view"><article class="article markdown-rendered">
+          <div class="reading view-content"><div class="markdown-reading-view"><article class="article markdown-preview-view markdown-rendered">
             <div class="article-meta"><span>工作流笔记</span><span>记录 · 连接 · 输出</span></div>
             <h1>把灵感写成作品</h1>
             <p class="lead">一套轻盈的写作工作流：随手记录，认真连接，持续输出。</p>
@@ -177,7 +188,7 @@
             <h2>03 让笔记走向作品</h2>
             <p>每周回看一次 <a class="internal-link">写作周记</a>，把相关笔记整理成提纲；先完成初稿，再打磨表达。</p>
             <div class="note-tail"><a class="tag">#写作</a><a class="tag">#知识管理</a><a class="tag">#工作流</a></div>
-          </article></div>
+          </article></div></div>
         </section>
         <aside class="right mod-right-split">
           <section class="workspace-leaf-content" data-type="outline"><div class="panel-tools"><span>大纲</span><div class="icons"><svg class="icon"><use href="#search"/></svg><svg class="icon"><use href="#list"/></svg></div></div><div class="outline" id="outline"></div></section>

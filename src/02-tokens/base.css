@@ -7,20 +7,11 @@ body {
   --quartzflow-yellow: #ffbd2e;
   --quartzflow-green: #27c93f;
   --quartzflow-red: #ff5f56;
-  --quartzflow-gold: var(--quartzflow-accent, #ca9b52);
-  --quartzflow-link-color: var(--quartzflow-link, #ca9b51);
-  --quartzflow-code-orange: var(--quartzflow-code-accent, #e96900);
-  --quartzflow-code-link: #22a2c9;
-  /* Derived surface alias (mode value comes from dark.css/light.css);
-     moved here from 03-core/variables.css — it is a QuartzFlow token,
-     not an Obsidian core variable mapping. */
   --quartzflow-selected-bg: var(--quartzflow-active-bg);
   --quartzflow-heading-1-decoration: var(--quartzflow-blue);
   --quartzflow-heading-2-decoration: var(--quartzflow-yellow);
   --quartzflow-heading-3-decoration: var(--quartzflow-green);
   --quartzflow-heading-4-decoration: var(--quartzflow-red);
-  --quartzflow-heading-5-decoration: var(--quartzflow-gold);
-  --quartzflow-heading-6-decoration: #777777;
   --quartzflow-decoration-thick: var(--quartzflow-heading-underline-thickness, 0.6em);
   --quartzflow-decoration-line: underline;
   --quartzflow-decoration-style: solid;
@@ -28,17 +19,15 @@ body {
   --quartzflow-underline-offset: var(--quartzflow-heading-underline-offset, -0.4em);
   --quartzflow-radius-base: var(--quartzflow-radius, 8px);
   --quartzflow-radius-small: max(3px, calc(var(--quartzflow-radius-base) - 4px));
-  --quartzflow-radius-code: var(--quartzflow-code-radius, 6px);
+  --quartzflow-radius-code: var(--quartzflow-code-radius, 2px);
   --quartzflow-shadow-alpha: var(--quartzflow-shadow-strength, 0.12);
   --quartzflow-modal-shadow-alpha: var(--quartzflow-modal-shadow-strength, 0.18);
   --quartzflow-heading-shadow-alpha: var(--quartzflow-heading-shadow-strength, 0.2);
-  --quartzflow-code-shadow-alpha: var(--quartzflow-code-shadow-strength, 0.12);
+  --quartzflow-code-shadow-alpha: var(--quartzflow-code-shadow-strength, 0.1);
   --quartzflow-reading-width: var(--quartzflow-readable-width, 1100px);
-  --quartzflow-content-padding-x: 30px;
-  --quartzflow-content-padding-y: 20px;
-  --quartzflow-font-text-stack: var(--quartzflow-font-text, Source Sans Pro, Alibaba Sans, Open Sans, PingFang SC, Microsoft YaHei, sans-serif);
-  --quartzflow-font-interface-stack: var(--quartzflow-font-interface, Source Sans Pro, Alibaba Sans, Open Sans, PingFang SC, Microsoft YaHei, sans-serif);
-  --quartzflow-font-code-stack: var(--quartzflow-font-code, Roboto Mono, Source Code Pro, Consolas, monospace);
+  --quartzflow-font-text-stack: var(--quartzflow-font-text, Gilroy, Gilroy Medium, 阿里巴巴普惠体, Open Sans, Alibaba Sans, Source Sans Pro, PingFang SC, Microsoft YaHei, sans-serif);
+  --quartzflow-font-interface-stack: var(--quartzflow-font-interface, Open Sans, Alibaba Sans, Source Sans Pro, PingFang SC, Microsoft YaHei, sans-serif);
+  --quartzflow-font-code-stack: var(--quartzflow-font-code, Inconsolata, Consolas, 阿里巴巴普惠体, Microsoft YaHei Light, Menlo, Roboto Mono, monospace);
   --quartzflow-list-item-height-effective: var(--quartzflow-list-item-height, 28px);
   --quartzflow-tab-height-effective: var(--quartzflow-tab-height, 36px);
 }

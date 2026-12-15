@@ -1,9 +1,7 @@
 /* ============================================================
    QUIET OUTLINE — per-level rounded pills
-   - Pills: H1 blue / H2 yellow / H3 green / H4 red (heading tokens).
-     Each pill is a 4px-wide rounded block with a soft shadow, placed
-     in the indent gutter LEFT of the collapse arrow (matching the
-     reference design); the arrow sits between pill and title text.
+   - Pills: H1 blue / H2 yellow / H3 green / H4 red.
+     Each 5×10px marker sits just before the title text.
      H5+ gets no pill.
    - No CSS numbering: documents number their own headings.
    - The plugin's built-in indent guide lines are disabled.
@@ -20,7 +18,15 @@
 }
 
 /* ---- Level pills on the title text (shadow + roomy gap) ---- */
-/* Small navigation markers can carry more color than text underlines. */
+body.theme-light :is(.quiet-outline, .workspace-leaf-content[data-type="outline"]) {
+  --quartzflow-heading-1-decoration: #21a4f1;
+}
+
+body.theme-light .workspace-leaf-content[data-type="outline"] .tree-item-self,
+body.theme-light .quiet-outline .n-tree-node-content__text {
+  color: var(--text-normal);
+}
+
 body.theme-dark :is(.quiet-outline, .workspace-leaf-content[data-type="outline"]) {
   --quartzflow-heading-1-decoration: color-mix(in srgb, var(--quartzflow-blue) 70%, var(--quartzflow-bg-primary));
   --quartzflow-heading-2-decoration: color-mix(in srgb, var(--quartzflow-yellow) 70%, var(--quartzflow-bg-primary));
@@ -28,15 +34,28 @@ body.theme-dark :is(.quiet-outline, .workspace-leaf-content[data-type="outline"]
   --quartzflow-heading-4-decoration: color-mix(in srgb, var(--quartzflow-red) 70%, var(--quartzflow-bg-primary));
 }
 
+:is(.quiet-outline .n-tree-node-content__text, .workspace-leaf-content[data-type="outline"] .tree-item-inner) {
+  font-family: Merriweather, PT Serif, Georgia, Times New Roman, STSong, Segoe UI Emoji, serif;
+  line-height: 1.5rem;
+}
+
+/* Underline the label on each wrapped line, leaving the marker and arrow clear. */
+.workspace-leaf-content[data-type="outline"] .tree-item-self:is(:hover, :focus-within, .has-focus) .tree-item-inner,
+.quiet-outline .n-tree-node:is(:hover, :focus-within, .n-tree-node--pending) .n-tree-node-content__text {
+  text-decoration: underline 1px currentColor;
+  text-underline-offset: 0.08em;
+  text-decoration-skip-ink: none;
+}
+
 .quiet-outline .n-tree-node-content:is(.level-1, .level-2, .level-3, .level-4) .n-tree-node-content__text::before {
   content: "";
   display: inline-block;
   width: 5px;
-  height: 0.95em;
+  height: 10px;
   border-radius: 2px;
   margin-right: 10px;
-  vertical-align: -0.15em;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  vertical-align: middle;
+  box-shadow: 1px 1px 2px rgba(var(--quartzflow-shadow-color), 0.2);
 }
 
 .quiet-outline .n-tree-node-content.level-1 .n-tree-node-content__text::before { background: var(--quartzflow-heading-1-decoration); }
@@ -62,8 +81,8 @@ body.theme-dark :is(.quiet-outline, .workspace-leaf-content[data-type="outline"]
 
 .workspace-leaf-content[data-type="outline"] .tree-item-children {
   border-inline-start: none;
-  padding-inline-start: calc(var(--nav-item-children-padding-start, var(--nav-item-children-padding-left)) + 6px);
-  margin-inline-start: calc(var(--nav-item-children-margin-start, var(--nav-item-children-margin-left)) + 6px);
+  padding-inline-start: 1em;
+  margin-inline-start: 0;
 }
 
 .workspace-leaf-content[data-type="outline"] .tree-item-self .tree-item-icon {
@@ -85,9 +104,9 @@ body.theme-dark :is(.quiet-outline, .workspace-leaf-content[data-type="outline"]
   transform: translateY(-50%);
   margin-inline-start: calc(-1 * var(--size-4-5));
   width: 5px;
-  height: 1em;
+  height: 10px;
   border-radius: 2px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  box-shadow: 1px 1px 2px rgba(var(--quartzflow-shadow-color), 0.2);
   pointer-events: none;
 }
 

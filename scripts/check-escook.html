@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Escook 与 QuartzFlow 排版对照</title>
+<style>
+  body { margin: 0; background: #ced4db; color: #25272a; font: 14px/1.5 "Segoe UI", sans-serif; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1px; }
+  header { padding: 0 30px; font: 600 18px/56px "Segoe UI", sans-serif; background: #f5f6f8; border-bottom: 1px solid #ddd; }
+  small { margin-left: 16px; font-size: 13px; font-weight: 400; color: #686f78; }
+  iframe { border: 0; width: 100%; background: white; height: calc(100vh - 57px); }
+  output { position: fixed; bottom: 0; left: 0; right: 0; padding: 8px 16px; background: #eff9f1; }
+  output.failed { color: #83211b; background: #fff1ed; }
+</style>
+<main>
+  <header>Typora · Escook<small>原版样式</small></header>
+  <header>Obsidian · QuartzFlow<small>移植样式</small></header>
+  <iframe title="Escook"></iframe><iframe title="QuartzFlow"></iframe>
+</main>
+<output>正在读取本地样式…</output>
+<template>
+  <h1>文件系统中的块组</h1>
+  <p>每个 <strong>Block Group</strong> 都有自己的元数据。参见 <a class="internal-link" href="#bitmap">块位图</a>。</p>
+  <blockquote>位图用一个比特记录一个块的分配状态。</blockquote>
+  <h2>01 查看块的分配状态</h2>
+  <ol>
+    <li>读取 <code>Block Bitmap</code>，判断第一个块是否已被分配。
+      <pre>const bitmap = readBlock(<span class="cm-string token string">"bitmap"</span>);
+const allocated = bitmap[0] &amp; 1;</pre>
+    </li>
+    <li>检查结果并记录 <mark>可用空间</mark>。</li>
+  </ol>
+  <h3 id="bitmap">块位图和 inode 位图</h3>
+  <table>
+    <thead><tr><th>名称</th><th>记录内容</th></tr></thead>
+    <tbody><tr><td>Block Bitmap</td><td>数据块的分配状态</td></tr>
+    <tr><td>inode Bitmap</td><td>索引节点的分配状态</td></tr></tbody>
+  </table>
+  <h4>如何计算容量</h4>
+  <p>一个字节记录 8 个块的状态<sup class="md-footnote footnote-ref">1</sup>。注意区分 <em>位</em> 和字节。</p>
+</template>
+<script>
+  const params = new URLSearchParams(location.search);
+  const report = document.querySelector('output');
+
+  // Both frames render the same sample, using the structure expected by each host.
+  function render(frame, original) {
+    const note = document.querySelector('template').content.cloneNode(true);
+    const pre = note.querySelector('pre');
+    const code = document.createElement(original ? 'div' : 'code');
+    if (original) {
+      code.className = 'md-fences';
+      pre.replaceWith(code);
+      code.innerHTML = '<div class="CodeMirror cm-s-inner"></div>';
+      code.firstElementChild.append(pre);
+    } else {
+      code.append(...pre.childNodes);
+      pre.append(code);
+      for (const node of [...note.children]) {
+        const block = document.createElement('div');
+        block.className = 'el-' + node.localName;
+        node.replaceWith(block);
+        block.append(node);
+      }
+    }
+    const box = document.createElement('div');
+    box.append(note);
+
+    function sheet(name, fallback) {
+      const url = new URL(params.get(name) || fallback, location.href);
+      if (url.protocol !== 'file:') throw new Error('请在本地打开本页并使用本地 CSS 文件。');
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = url.href;
+      return link.outerHTML;
+    }
+    const html = original
+      ? sheet('escook', '../.tmp/escook-light.css') + `
+        <style>
+          * { box-sizing: border-box; }
+          content { display: block; min-height: 100vh; overflow: auto; scrollbar-gutter: stable; }
+          html { overflow: hidden; }
+          pre { margin: 0; padding-left: 1rem; text-indent: 0; }
+          table { width: 100%; border-collapse: collapse; }
+        </style>
+        <body><content><div id="write">${box.innerHTML}</div></content>`
+      : sheet('app', '../.tmp/app.css') + sheet('theme', '../QuartzFlow/theme.css') + `
+        <style>.workspace-leaf-content { width: 100%; height: 100vh; position: relative; }
+          .view-content { height: 100%; padding: 0; }</style>
+        <body class="theme-light"><div class="workspace-leaf-content is-read-mode" data-type="markdown">
+          <div class="view-content"><div class="markdown-reading-view">
+            <div class="markdown-preview-view markdown-rendered is-readable-line-width">
+              <div class="markdown-preview-sizer markdown-preview-section">
+                <div class="markdown-preview-pusher"></div>${box.innerHTML}
+              </div>
+            </div>
+          </div></div>
+        </div>`;
+    return new Promise(resolve => {
+      frame.onload = async () => {
+        const doc = frame.contentDocument;
+        await doc.fonts.ready;
+        resolve(doc);
+      };
+      frame.srcdoc = '<!doctype html><html lang="zh-CN"><meta charset="utf-8">' + html;
+    });
+  }
+
+  function checkGrid(doc, errors) {
+    const body = doc.body;
+    const paper = doc.querySelector('.markdown-preview-view');
+    const heading = doc.querySelector('h2');
+    const style = el => doc.defaultView.getComputedStyle(el);
+    const hasGrid = el => style(el).backgroundImage.includes('linear-gradient');
+    const check = (ok, label) => { if (!ok) errors.push('网格 · ' + label); };
+    check(hasGrid(paper) && !hasGrid(heading), '默认正文只绘制一次');
+    body.classList.add('quartzflow-grid-headings');
+    check(!hasGrid(paper) && hasGrid(heading), '仅笔记标题');
+    body.classList.replace('quartzflow-grid-headings', 'quartzflow-no-grid');
+    check(!hasGrid(paper) && !hasGrid(heading), '关闭');
+    body.classList.remove('quartzflow-no-grid');
+    for (const [size, expected] of [[1, 8], [26, 26], [100, 64]]) {
+      body.style.setProperty('--quartzflow-grid-size', size + 'px');
+      check(style(paper).backgroundSize === `${expected}px ${expected}px`, '边长 ' + size);
+    }
+    body.style.removeProperty('--quartzflow-grid-size');
+  }
+
+  async function checkEscook() {
+    const [left, right] = document.querySelectorAll('iframe');
+    const [original, port] = await Promise.all([render(left, true), render(right, false)]);
+    for (const doc of [original, port]) {
+      if ([...doc.querySelectorAll('link')].some(link => !link.sheet)) {
+        throw new Error('缺少样式。请按 README 准备 escook-light.css、app.css 和构建后的主题。');
+      }
+    }
+    const errors = [];
+    const style = (doc, selector, pseudo) => doc.defaultView.getComputedStyle(doc.querySelector(selector), pseudo);
+    // Chromium serializes color-mix() as color(srgb ...) even at 100%.
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.globalCompositeOperation = 'copy';
+    function color(value) {
+      ctx.fillStyle = value;
+      ctx.fillRect(0, 0, 1, 1);
+      return ctx.getImageData(0, 0, 1, 1).data.join();
+    }
+    function compare(from, properties, to = from, pseudo = null) {
+      const a = style(original, from, pseudo);
+      const b = style(port, to, pseudo);
+      for (const key of properties.split(' ')) {
+        if (a[key] === b[key]) continue;
+        if (/color$/i.test(key) && color(a[key]) === color(b[key])) continue;
+        errors.push(`${to} ${key} · ${a[key]} → ${b[key]}`);
+      }
+    }
+    for (const heading of ['h1', 'h2', 'h3', 'h4']) {
+      compare(heading, 'fontSize fontWeight lineHeight textDecorationColor textDecorationThickness textUnderlineOffset textShadow marginTop marginBottom paddingBottom borderBottomWidth');
+    }
+    compare('content', 'backgroundSize backgroundPosition', '.markdown-preview-view');
+    compare('p', 'color fontSize lineHeight wordSpacing marginTop');
+    compare('p a', 'fontWeight color padding textDecorationLine');
+    compare('li > code', 'fontSize backgroundColor color borderRadius margin padding');
+    compare('mark', 'color backgroundColor margin padding');
+    compare('blockquote', 'color backgroundColor fontSize lineHeight padding borderRadius borderLeft');
+    compare('th', 'fontWeight padding borderTopColor');
+    compare('th', 'backgroundColor', 'thead tr');
+    compare('td', 'padding borderTopWidth');
+    compare('tbody tr:last-child', 'backgroundColor');
+    compare('.md-fences', 'paddingTop paddingBottom marginTop borderRadius border backgroundColor boxShadow', 'pre');
+    compare('.md-fences', 'top left width height backgroundColor', 'pre', '::before');
+    compare('.CodeMirror pre', 'fontSize lineHeight color', 'pre code');
+    compare('.cm-string', 'color');
+    compare('.md-footnote', 'color backgroundColor', '.footnote-ref');
+    const page = style(original, '#write');
+    const width = parseFloat(page.maxWidth) - parseFloat(page.paddingLeft) - parseFloat(page.paddingRight);
+    if (style(port, '.markdown-preview-sizer').maxWidth !== width + 'px') errors.push('内容最大宽度');
+    if (style(port, '.markdown-preview-view').padding !== page.padding) errors.push('页面边距');
+    if (style(original, 'ol').paddingLeft !== style(port, 'ol > li').marginLeft) errors.push('列表缩进');
+    checkGrid(port, errors);
+    report.classList.toggle('failed', errors.length > 0);
+    report.textContent = errors.length ? errors.join(' / ') : 'Escook 排版对照通过';
+    report.hidden = params.has('preview') && !errors.length;
+    return errors;
+  }
+  checkEscook().catch(error => {
+    report.classList.add('failed');
+    report.textContent = error.message;
+  });
+</script>
+</html>

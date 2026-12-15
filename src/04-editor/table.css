@@ -1,42 +1,39 @@
+.markdown-rendered .el-table {
+  overflow-x: auto;
+  margin-block: var(--p-spacing);
+}
+
 .markdown-rendered table {
   width: 100%;
-  margin: 0.8em 0;
-  padding: 0;
-  border-collapse: collapse;
-  border-spacing: 0;
-  word-break: initial;
+}
+
+.markdown-rendered .el-table > table {
+  margin-block: 0;
+}
+
+.markdown-rendered th,
+.cm-html-embed th {
+  line-height: var(--table-line-height);
 }
 
 .markdown-rendered table tr {
-  border-top: 1px solid var(--table-border-color);
   transition: background-color 0.15s ease;
 }
 
-.markdown-rendered table tr:nth-child(2n) {
-  background-color: color-mix(in srgb, var(--table-row-alt-background) calc(var(--quartzflow-table-style-strength, 1) * 100%), transparent);
+/* Escook shades the even rows. Obsidian normally shades the odd ones. */
+:is(.markdown-rendered, .cm-html-embed) tbody tr:nth-child(even) {
+  background-color: var(--quartzflow-table-stripe);
 }
 
-.markdown-rendered table tbody tr:is(:hover, :focus-within) {
-  background-color: var(--quartzflow-table-hover-bg);
+:is(.markdown-rendered, .cm-html-embed) tbody tr:is(:hover, :focus-within) {
+  background-color: var(--table-row-background-hover);
 }
 
-.markdown-rendered table th,
-.markdown-rendered table td {
-  margin: 0;
+/* Keep alignment and editable cell geometry under Obsidian's control. */
+:is(.markdown-rendered, .cm-html-embed) :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
   padding: 6px 13px;
-  border: 1px solid var(--table-border-color);
-  text-align: left;
-  vertical-align: top;
   overflow-wrap: anywhere;
-}
-
-.markdown-rendered table th {
-  font-weight: 700;
-  background-color: color-mix(in srgb, var(--table-header-background) calc(var(--quartzflow-table-style-strength, 1) * 100%), transparent);
-}
-
-.markdown-rendered table thead tr:hover th {
-  background-color: var(--quartzflow-table-header-hover-bg);
 }
 
 .markdown-rendered table caption {

@@ -7,189 +7,185 @@
 /*
 Theme name: QuartzFlow
 Author: MinBit
-Description: A macOS-inspired Obsidian theme with polished light and high-contrast dark modes.
-Version: 1.0.0
+Description: A port of Typora's Escook theme for Obsidian, with dark mode and Canvas support.
 */
 
 /* @settings
 name: QuartzFlow
 id: quartzflow
 settings:
-  - id: quartzflow-colors-heading
-    title: 颜色与背景
-    description: 设置主题强调色、笔记链接和明暗模式背景。
-    type: heading
-    level: 1
-  - id: quartzflow-accent
-    title: 主题强调色
-    description: 用于主要按钮、启用状态和界面重点提示。
-    type: variable-color
-    default: '#ca9b52'
-    format: hex
-  - id: quartzflow-link
-    title: 链接颜色
-    description: 统一设置内部笔记链接与外部网页链接的颜色，链接文字自动加粗。
-    type: variable-color
-    default: '#ca9b51'
-    format: hex
-  - id: quartzflow-light-bg
-    title: 浅色模式背景
-    description: 设置浅色模式下正文和侧栏的基础背景色。
-    type: variable-color
-    default: '#ffffff'
-    format: hex
-  - id: quartzflow-dark-bg
-    title: 深色模式背景
-    description: 设置深色模式下正文和侧栏的基础背景色。
-    type: variable-color
-    default: '#000000'
-    format: hex
 
   - id: quartzflow-typography-heading
-    title: 字体与排版
-    description: 分别设置字体和正文阅读尺寸。
+    title: 阅读与字体
+    description: 调整字的大小、行距、每行宽度和字体。
     type: heading
     level: 1
-  - id: quartzflow-fonts-heading
-    title: 字体选择
-    description: 可用英文逗号分隔多个字体名称，按顺序使用可用字体。
-    type: heading
-    level: 2
-  - id: quartzflow-font-text
-    title: 正文字体
-    description: 用于笔记正文；保留字体名称原文即可。
-    type: variable-text
-    default: 'Source Sans Pro, Alibaba Sans, Open Sans, PingFang SC, Microsoft YaHei, sans-serif'
-  - id: quartzflow-font-interface
-    title: 界面字体
-    description: 用于侧栏、菜单、标签页和设置界面。
-    type: variable-text
-    default: 'Source Sans Pro, Alibaba Sans, Open Sans, PingFang SC, Microsoft YaHei, sans-serif'
-  - id: quartzflow-font-code
-    title: 代码字体
-    description: 用于行内代码和代码块，建议使用等宽字体。
-    type: variable-text
-    default: 'Roboto Mono, Source Code Pro, Consolas, monospace'
+    collapsed: true
   - id: quartzflow-reading-heading
-    title: 正文阅读
-    description: 调整字号、行距和正文最大宽度。
+    title: 正文排版
     type: heading
     level: 2
   - id: quartzflow-text-size
     title: 正文字号
-    description: 单位为像素，默认值为 16。
-    type: variable-number
+    description: 拖动可单独设置笔记字号。点右侧重置按钮，恢复跟随「外观」里的字号。
+    type: variable-number-slider
     default: 16
+    min: 12
+    max: 32
+    step: 1
     format: px
   - id: quartzflow-line-height
-    title: 正文行高
-    description: 按字号的倍数设置，默认值为 1.6。
-    type: variable-number
+    title: 行距
+    description: 往右调，文字行之间的空隙更大。
+    type: variable-number-slider
     default: 1.6
+    min: 1.2
+    max: 2.4
+    step: 0.05
   - id: quartzflow-readable-width
-    title: 正文最大宽度
-    description: 单位为像素，默认值为 1100；窗口较窄时随可用空间收缩。
-    type: variable-number
+    title: 页面最大宽度
+    description: 往右调，每行能放下更多字。需要先在「编辑器」里打开「限制行宽」。
+    type: variable-number-slider
     default: 1100
+    min: 480
+    max: 1600
+    step: 20
     format: px
+  - id: quartzflow-fonts-heading
+    title: 字体选择
+    type: heading
+    level: 2
+  - id: quartzflow-use-app-fonts
+    title: 优先使用 Obsidian 的字体
+    description: 开启后，优先用「外观」里选择的字体。关闭后，优先用下方的字体。
+    type: class-toggle
+    default: false
+  - id: quartzflow-font-text
+    title: 正文字体
+    description: 用于笔记和行内代码。输入已安装的字体名称，多种字体用英文逗号隔开。
+    type: variable-text
+    default: 'Gilroy, Gilroy Medium, 阿里巴巴普惠体, Open Sans, Alibaba Sans, Source Sans Pro, PingFang SC, Microsoft YaHei, sans-serif'
+  - id: quartzflow-font-interface
+    title: 界面字体
+    description: 用于侧栏、菜单和设置窗口。
+    type: variable-text
+    default: 'Open Sans, Alibaba Sans, Source Sans Pro, PingFang SC, Microsoft YaHei, sans-serif'
+  - id: quartzflow-font-code
+    title: 代码字体
+    description: 用于多行代码和源码模式。建议用等宽字体，例如 Consolas。
+    type: variable-text
+    default: 'Inconsolata, Consolas, 阿里巴巴普惠体, Microsoft YaHei Light, Menlo, Roboto Mono, monospace'
 
-  - id: quartzflow-components-heading
-    title: 内容样式
-    description: 按标题、代码、引用、表格和图片分别调整。
+  - id: quartzflow-grid-heading
+    title: 背景网格
+    description: 选择哪里显示方格，调整格子的大小和线条深浅。
     type: heading
     level: 1
-  - id: quartzflow-headings-heading
-    title: 标题与高亮
-    type: heading
-    level: 2
-  - id: quartzflow-dark-heading-color
-    title: 暗色标题颜色
-    description: 单独调整深色模式下一至五级标题的文字颜色，默认使用柔和灰色。
-    type: variable-color
-    default: '#b8c2cf'
-    format: hex
-  - id: quartzflow-no-heading-underline
-    title: 隐藏标题装饰线
-    description: 开启后隐藏一级至四级标题的彩色装饰线。
-    type: class-toggle
-    default: false
-  - id: quartzflow-highlight-color
-    title: 文本高亮背景
-    description: 用于正文高亮和搜索匹配背景，选色时请兼顾明暗模式下的文字可读性。
-    type: variable-color
-    default: '#ebffeb'
-    format: hex
-  - id: quartzflow-code-heading
-    title: 代码块
-    type: heading
-    level: 2
-  - id: quartzflow-code-accent
-    title: 代码文字颜色
-    description: 设置行内代码和代码块的基础文字颜色，语法高亮仍使用各自配色。
-    type: variable-color
-    default: '#e96900'
-    format: hex
-  - id: quartzflow-no-code-dots
-    title: 隐藏代码块装饰圆点
-    description: 开启后隐藏阅读视图中代码块顶部的三色圆点，并收起顶部留白。
-    type: class-toggle
-    default: false
-  - id: quartzflow-code-radius
-    title: 代码块圆角
-    description: 单位为像素，默认值为 6，设为 0 可使用直角。
-    type: variable-number
-    default: 6
-    format: px
-  - id: quartzflow-blockquote-heading
-    title: 引用块
-    description: 调整普通引用块的竖线和背景样式。
-    type: heading
-    level: 2
-  - id: quartzflow-blockquote-accent
-    title: 引用竖线颜色
-    description: 单独设置引用块左侧竖线的颜色。
-    type: variable-color
-    default: '#ca9b52'
-    format: hex
-  - id: quartzflow-blockquote-style
-    title: 引用背景样式
-    description: 可保留背景填充，或使用仅带竖线的简洁样式。
+    collapsed: true
+  - id: quartzflow-grid-coverage
+    title: 覆盖范围
+    description: 「笔记标题」指篇名和一至六级标题。「顶部栏」指标签栏和文件导航栏。白板始终保留点阵。
     type: class-select
     allowEmpty: false
-    default: quartzflow-blockquote-filled
+    default: quartzflow-grid-document
     options:
-      - label: 背景填充
-        value: quartzflow-blockquote-filled
-      - label: 仅保留竖线
-        value: quartzflow-blockquote-minimal
-  - id: quartzflow-table-heading
-    title: 表格
-    type: heading
-    level: 2
-  - id: quartzflow-table-style-strength
-    title: 表格底色强度
-    description: 调整表头和交替行的底色，建议填写 0 至 1；0 为透明，1 为完整底色。
-    type: variable-number
-    default: 1
-  - id: quartzflow-image-heading
-    title: 图片
-    type: heading
-    level: 2
-  - id: quartzflow-image-radius
-    title: 图片圆角
-    description: 单位为像素，默认值为 8，设为 0 可使用直角。
-    type: variable-number
-    default: 8
+      - label: 仅正文（Escook 默认）
+        value: quartzflow-grid-document
+      - label: 仅笔记标题
+        value: quartzflow-grid-headings
+      - label: 仅顶部栏
+        value: quartzflow-grid-header
+      - label: 仅侧栏
+        value: quartzflow-grid-sidebars
+      - label: 正文与侧栏
+        value: quartzflow-sidebar-grid
+      - label: 正文与顶部栏
+        value: quartzflow-grid-document-header
+      - label: 全覆盖
+        value: quartzflow-grid-all
+      - label: 关闭
+        value: quartzflow-no-grid
+  - id: quartzflow-grid-size
+    title: 网格大小
+    description: 每格边长 8–64 像素。往右调，格子变大、网格更稀。
+    type: variable-number-slider
+    default: 20
+    min: 8
+    max: 64
+    step: 1
     format: px
+  - id: quartzflow-grid-light-opacity
+    title: 浅色网格不透明度
+    description: 浅色模式下，往右调线条更明显。调到 0 就看不到网格。
+    type: variable-number-slider
+    default: 4
+    min: 0
+    max: 100
+    step: 0.5
+    format: '%'
+  - id: quartzflow-grid-dark-opacity
+    title: 深色网格不透明度
+    description: 深色模式下，往右调线条更明显。不会改变文字的颜色。
+    type: variable-number-slider
+    default: 5.5
+    min: 0
+    max: 100
+    step: 0.5
+    format: '%'
 
-  - id: quartzflow-density-heading
-    title: 界面与布局
-    description: 调整侧栏与标签页密度，以及界面的基础圆角和通用阴影。
+  - id: quartzflow-elastic-heading
+    title: 弹性分隔条
+    description: 调整左右侧栏的拖动手感。下次拖动时生效。
     type: heading
     level: 1
+    collapsed: true
+  - id: quartzflow-elastic-dividers
+    title: 开启弹性分隔条
+    description: 需启用桌面插件「QuartzFlow 弹性分隔条」。系统开启「减少动态效果」时不播放动画。
+    type: class-toggle
+    default: true
+  - id: quartzflow-elastic-bend
+    title: 弯曲幅度
+    description: 往右调，分隔条能弯得更远。最大弯曲距离可设为 8–64 像素。
+    type: variable-number-slider
+    default: 42
+    min: 8
+    max: 64
+    step: 1
+  - id: quartzflow-elastic-follow
+    title: 跟手程度
+    description: 往右调，弯曲更快跟上鼠标。往左调，拖动时更柔和。
+    type: variable-number-slider
+    default: 7
+    min: 1
+    max: 10
+    step: 1
+  - id: quartzflow-elastic-speed
+    title: 回弹速度
+    description: 往右调，松手后更快弹回原位。
+    type: variable-number-slider
+    default: 5
+    min: 1
+    max: 10
+    step: 1
+  - id: quartzflow-elastic-damping
+    title: 回弹阻尼
+    description: 往右调，来回晃动更少。想让它多弹几下就往左调。
+    type: variable-number-slider
+    default: 5
+    min: 1
+    max: 10
+    step: 1
+
+  - id: quartzflow-density-heading
+    title: 界面布局
+    description: 调整侧栏和标签栏的间距、控件圆角和阴影。
+    type: heading
+    level: 1
+    collapsed: true
   - id: quartzflow-density
-    title: 侧栏与标签页密度
-    description: 舒适模式留白更充足，紧凑模式可显示更多内容。
+    title: 侧栏与标签栏间距
+    description: 选「紧凑」可以显示更多文件。选「舒适」方便点击。
     type: class-select
     allowEmpty: false
     default: quartzflow-density-comfortable
@@ -199,21 +195,156 @@ settings:
       - label: 紧凑
         value: quartzflow-density-compact
   - id: quartzflow-radius
-    title: 界面基础圆角
-    description: 单位为像素，默认值为 8；代码块和图片可在各自分组中单独设置。
-    type: variable-number
+    title: 界面圆角
+    description: 往右调，菜单和按钮的边角更圆。图片和代码块可以单独调整。
+    type: variable-number-slider
     default: 8
+    min: 0
+    max: 16
+    step: 1
     format: px
   - id: quartzflow-shadow-strength
-    title: 通用阴影强度
-    description: 调整使用通用阴影的组件，建议填写 0 至 1；数值越大，阴影越深。
-    type: variable-number
+    title: 控件阴影
+    description: 往右调，界面控件的阴影更深。调到 0 可去掉阴影。
+    type: variable-number-slider
     default: 0.12
-  - id: quartzflow-elastic-dividers
-    title: 弹性分隔条
-    description: 配合“QuartzFlow 弹性分隔条”插件，随拖动方向弯曲并弹性回位；遵循系统的“减少动态效果”设置。
+    min: 0
+    max: 0.5
+    step: 0.01
+
+  - id: quartzflow-colors-heading
+    title: 配色与链接
+    description: 调整背景、选中颜色和笔记链接。
+    type: heading
+    level: 1
+    collapsed: true
+  - id: quartzflow-light-bg
+    title: 浅色背景
+    description: 设置浅色模式下正文和侧栏的底色。
+    type: variable-color
+    default: '#ffffff'
+    format: hex
+  - id: quartzflow-dark-bg
+    title: 深色背景
+    description: 设置深色模式下正文和侧栏的底色。
+    type: variable-color
+    default: '#000000'
+    format: hex
+  - id: quartzflow-accent
+    title: 主题强调色
+    description: 用于开关、主要按钮和侧栏顶部选中的图标。
+    type: variable-themed-color
+    default-light: '#ca9b52'
+    default-dark: '#e0b665'
+    format: hex
+  - id: quartzflow-link
+    title: 链接颜色
+    description: 用于笔记中的内部链接和网页链接。
+    type: variable-themed-color
+    default-light: '#ca9b52'
+    default-dark: '#e5be76'
+    format: hex
+  - id: quartzflow-bold-links
+    title: 加粗链接
+    description: 开启后，正文里的链接更醒目。
     type: class-toggle
-    default: true
+    default: false
+
+  - id: quartzflow-components-heading
+    title: 笔记内容
+    description: 调整标题、高亮、代码、引用、表格和图片。
+    type: heading
+    level: 1
+    collapsed: true
+  - id: quartzflow-headings-heading
+    title: 标题与高亮
+    type: heading
+    level: 2
+  - id: quartzflow-no-heading-underline
+    title: 隐藏标题彩色底纹
+    description: 去掉正文中一至四级标题下的色带。大纲的悬停下划线保持不变。
+    type: class-toggle
+    default: false
+  - id: quartzflow-dark-heading-color
+    title: 深色模式标题颜色
+    description: 改变深色模式下一至五级标题的文字颜色。
+    type: variable-color
+    default: '#b8c2cf'
+    format: hex
+  - id: quartzflow-highlight-color
+    title: 文字高亮底色
+    description: 用于普通高亮和搜索结果。单独指定过颜色的高亮不受影响。
+    type: variable-themed-color
+    default-light: '#ebffeb'
+    default-dark: '#16351f'
+    format: hex
+  - id: quartzflow-code-heading
+    title: 代码
+    type: heading
+    level: 2
+  - id: quartzflow-code-accent
+    title: 行内代码颜色
+    description: 改变句子中短代码和脚注编号的颜色。多行代码保留语法高亮。
+    type: variable-themed-color
+    default-light: '#e96900'
+    default-dark: '#ff9a3d'
+    format: hex
+  - id: quartzflow-no-code-dots
+    title: 隐藏代码块的三色圆点
+    description: 隐藏圆点并收起顶部空白。白板卡片始终使用紧凑样式。
+    type: class-toggle
+    default: false
+  - id: quartzflow-code-radius
+    title: 代码块圆角
+    description: 往右调，代码块的边角更圆。调到 0 变为直角。
+    type: variable-number-slider
+    default: 2
+    min: 0
+    max: 20
+    step: 1
+    format: px
+  - id: quartzflow-blockquote-heading
+    title: 引用
+    type: heading
+    level: 2
+  - id: quartzflow-blockquote-style
+    title: 引用背景
+    description: 选择灰色背景，或只保留左侧竖线。
+    type: class-select
+    allowEmpty: false
+    default: quartzflow-blockquote-filled
+    options:
+      - label: 背景填充
+        value: quartzflow-blockquote-filled
+      - label: 仅保留竖线
+        value: quartzflow-blockquote-minimal
+  - id: quartzflow-blockquote-accent
+    title: 引用竖线颜色
+    description: 改变普通引用块左侧竖线的颜色。
+    type: variable-color
+    default: '#ca9b52'
+    format: hex
+  - id: quartzflow-table-heading
+    title: 表格与图片
+    type: heading
+    level: 2
+  - id: quartzflow-table-style-strength
+    title: 表格底色
+    description: 往右调，表头和隔行底色更明显。调到 0 变为透明。
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 1
+    step: 0.05
+  - id: quartzflow-image-radius
+    title: 图片圆角
+    description: 往右调，图片的边角更圆。调到 0 变为直角。
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 32
+    step: 1
+    format: px
 */
 
 /* ============================================================
@@ -542,20 +673,11 @@ body {
   --quartzflow-yellow: #ffbd2e;
   --quartzflow-green: #27c93f;
   --quartzflow-red: #ff5f56;
-  --quartzflow-gold: var(--quartzflow-accent, #ca9b52);
-  --quartzflow-link-color: var(--quartzflow-link, #ca9b51);
-  --quartzflow-code-orange: var(--quartzflow-code-accent, #e96900);
-  --quartzflow-code-link: #22a2c9;
-  /* Derived surface alias (mode value comes from dark.css/light.css);
-     moved here from 03-core/variables.css — it is a QuartzFlow token,
-     not an Obsidian core variable mapping. */
   --quartzflow-selected-bg: var(--quartzflow-active-bg);
   --quartzflow-heading-1-decoration: var(--quartzflow-blue);
   --quartzflow-heading-2-decoration: var(--quartzflow-yellow);
   --quartzflow-heading-3-decoration: var(--quartzflow-green);
   --quartzflow-heading-4-decoration: var(--quartzflow-red);
-  --quartzflow-heading-5-decoration: var(--quartzflow-gold);
-  --quartzflow-heading-6-decoration: #777777;
   --quartzflow-decoration-thick: var(--quartzflow-heading-underline-thickness, 0.6em);
   --quartzflow-decoration-line: underline;
   --quartzflow-decoration-style: solid;
@@ -563,17 +685,15 @@ body {
   --quartzflow-underline-offset: var(--quartzflow-heading-underline-offset, -0.4em);
   --quartzflow-radius-base: var(--quartzflow-radius, 8px);
   --quartzflow-radius-small: max(3px, calc(var(--quartzflow-radius-base) - 4px));
-  --quartzflow-radius-code: var(--quartzflow-code-radius, 6px);
+  --quartzflow-radius-code: var(--quartzflow-code-radius, 2px);
   --quartzflow-shadow-alpha: var(--quartzflow-shadow-strength, 0.12);
   --quartzflow-modal-shadow-alpha: var(--quartzflow-modal-shadow-strength, 0.18);
   --quartzflow-heading-shadow-alpha: var(--quartzflow-heading-shadow-strength, 0.2);
-  --quartzflow-code-shadow-alpha: var(--quartzflow-code-shadow-strength, 0.12);
+  --quartzflow-code-shadow-alpha: var(--quartzflow-code-shadow-strength, 0.1);
   --quartzflow-reading-width: var(--quartzflow-readable-width, 1100px);
-  --quartzflow-content-padding-x: 30px;
-  --quartzflow-content-padding-y: 20px;
-  --quartzflow-font-text-stack: var(--quartzflow-font-text, Source Sans Pro, Alibaba Sans, Open Sans, PingFang SC, Microsoft YaHei, sans-serif);
-  --quartzflow-font-interface-stack: var(--quartzflow-font-interface, Source Sans Pro, Alibaba Sans, Open Sans, PingFang SC, Microsoft YaHei, sans-serif);
-  --quartzflow-font-code-stack: var(--quartzflow-font-code, Roboto Mono, Source Code Pro, Consolas, monospace);
+  --quartzflow-font-text-stack: var(--quartzflow-font-text, Gilroy, Gilroy Medium, 阿里巴巴普惠体, Open Sans, Alibaba Sans, Source Sans Pro, PingFang SC, Microsoft YaHei, sans-serif);
+  --quartzflow-font-interface-stack: var(--quartzflow-font-interface, Open Sans, Alibaba Sans, Source Sans Pro, PingFang SC, Microsoft YaHei, sans-serif);
+  --quartzflow-font-code-stack: var(--quartzflow-font-code, Inconsolata, Consolas, 阿里巴巴普惠体, Microsoft YaHei Light, Menlo, Roboto Mono, monospace);
   --quartzflow-list-item-height-effective: var(--quartzflow-list-item-height, 28px);
   --quartzflow-tab-height-effective: var(--quartzflow-tab-height, 36px);
 }
@@ -588,15 +708,25 @@ body.theme-dark {
   --quartzflow-green: #42e85f;
   --quartzflow-red: #ff6f67;
   --quartzflow-gold: var(--quartzflow-accent, #e0b665);
+  --quartzflow-link-color: var(--quartzflow-link, #e5be76);
   --quartzflow-code-orange: var(--quartzflow-code-accent, #ff9a3d);
   --quartzflow-code-link: #66d9ff;
+  --quartzflow-code-comment: var(--quartzflow-text-muted);
+  --quartzflow-code-tag: var(--quartzflow-code-keyword);
+  --quartzflow-metadata-bg: var(--quartzflow-bg-primary-alt);
+  --quartzflow-code-function: var(--quartzflow-blue);
+  --quartzflow-code-keyword: #ff8982;
+  --quartzflow-code-property: #76d99e;
+  --quartzflow-code-value: var(--quartzflow-yellow);
   /* Richer hues with restrained luminance beneath the soft gray text. */
   --quartzflow-heading-1-decoration: #005480;
   --quartzflow-heading-2-decoration: #694900;
   --quartzflow-heading-3-decoration: #0b5c20;
   --quartzflow-heading-4-decoration: #883026;
-  --quartzflow-heading-6-decoration: #888888;
+  --quartzflow-heading-color: var(--quartzflow-dark-heading-color, #b8c2cf);
   --quartzflow-heading-shadow-alpha: var(--quartzflow-heading-shadow-strength, 0);
+  --quartzflow-heading-rule: var(--quartzflow-border);
+  --quartzflow-heading-link: var(--quartzflow-link-color);
   --quartzflow-bg-primary: var(--quartzflow-dark-bg, #000000);
   --quartzflow-bg-primary-alt: #08090b;
   --quartzflow-bg-secondary: var(--quartzflow-bg-primary);
@@ -610,9 +740,11 @@ body.theme-dark {
   --quartzflow-border: #2b3038;
   --quartzflow-border-subtle: #1d2229;
   --quartzflow-highlight-bg: var(--quartzflow-highlight-color, #16351f);
-  --quartzflow-code-bg: color-mix(in srgb, #090b0e calc(var(--quartzflow-code-bg-strength, 1) * 100%), #000000);
+  --quartzflow-code-bg: color-mix(in srgb, #090b0e calc(var(--quartzflow-code-bg-strength, 1) * 100%), var(--quartzflow-bg-primary));
+  --quartzflow-code-border: var(--quartzflow-border-subtle);
   --quartzflow-blockquote-accent-color: var(--quartzflow-blockquote-accent, #e0b665);
   --quartzflow-blockquote-bg: #0d0f12;
+  --quartzflow-blockquote-text: var(--text-normal);
   --quartzflow-table-alt-bg: #08090b;
   --quartzflow-table-header-bg: #11151a;
   --quartzflow-table-hover-bg: #22262d;
@@ -639,12 +771,30 @@ body.theme-light {
   --quartzflow-text-muted: #777777;
   --quartzflow-text-faint: #999999;
   --quartzflow-text-on-accent: #ffffff;
+  --quartzflow-heading-color: var(--quartzflow-text-normal);
+  --quartzflow-heading-rule: #dddddd;
+  --quartzflow-heading-link: #34495e;
+  --quartzflow-gold: var(--quartzflow-accent, #ca9b52);
+  --quartzflow-link-color: var(--quartzflow-link, #ca9b52);
   --quartzflow-border: #dfe2e5;
   --quartzflow-border-subtle: #eeeeee;
   --quartzflow-highlight-bg: var(--quartzflow-highlight-color, #ebffeb);
-  --quartzflow-code-bg: color-mix(in srgb, #f8f8f8 calc(var(--quartzflow-code-bg-strength, 1) * 100%), #ffffff);
+  --quartzflow-code-bg: color-mix(in srgb, #f8f8f8 calc(var(--quartzflow-code-bg-strength, 1) * 100%), var(--quartzflow-bg-primary));
+  --quartzflow-code-border: #f4f4f4;
+  --quartzflow-code-orange: var(--quartzflow-code-accent, #e96900);
+  --quartzflow-code-link: #22a2c9;
+  /* Strings and URLs come from Escook. The other colors approximate
+     the CodeMirror palette visible in the upstream examples. */
+  --quartzflow-code-comment: #aa5500;
+  --quartzflow-code-tag: #117700;
+  --quartzflow-code-function: #0000ff;
+  --quartzflow-code-keyword: #770088;
+  --quartzflow-code-property: #0000cc;
+  --quartzflow-code-value: #116644;
+  --quartzflow-metadata-bg: #f7f7f7;
   --quartzflow-blockquote-accent-color: var(--quartzflow-blockquote-accent, #ca9b52);
   --quartzflow-blockquote-bg: #efefef;
+  --quartzflow-blockquote-text: #1b1b1b;
   --quartzflow-table-alt-bg: #fafafa;
   --quartzflow-table-header-bg: #f2f2f2;
   --quartzflow-table-hover-bg: #ececec;
@@ -665,61 +815,111 @@ body.theme-light {
    ============================================================ */
 
 body {
-  --font-text: var(--quartzflow-font-text-stack);
-  --font-interface: var(--quartzflow-font-interface-stack);
-  --font-monospace: var(--quartzflow-font-code-stack);
-  --font-text-size: var(--quartzflow-text-size, 16px);
+  --font-text-theme: var(--quartzflow-font-text-stack);
+  --font-interface-theme: var(--quartzflow-font-interface-stack);
+  --font-monospace-theme: var(--quartzflow-font-code-stack);
+  /* Obsidian writes the vault's font size inline on body. An explicit
+     Style Settings size takes precedence until that control is reset. */
+  --font-preferred-size: var(--quartzflow-text-size, var(--font-text-size, 16px));
+  --file-line-width: var(--quartzflow-reading-width);
   --line-height-normal: var(--quartzflow-line-height, 1.6);
   --line-height-tight: 1.35;
-  --heading-spacing: 1.25rem;
-  --list-indent: 1.5em;
+  --p-spacing: 0.8em;
+  --heading-spacing: 1rem;
+  --h1-color: var(--quartzflow-heading-color);
+  --h2-color: var(--quartzflow-heading-color);
+  --h3-color: var(--quartzflow-heading-color);
+  --h4-color: var(--quartzflow-heading-color);
+  --h5-color: var(--quartzflow-heading-color);
+  --h6-color: var(--text-muted);
+  --h1-size: 2.2em;
+  --h2-size: 1.75em;
+  --h3-size: 1.4em;
+  --h4-size: 1.2em;
+  --h5-size: 1em;
+  --h6-size: 1em;
+  --h1-line-height: 1.3;
+  --h2-line-height: 1.225;
+  --h3-line-height: 1.43;
+  --h4-line-height: 1.4;
+  --h5-line-height: 1.4;
+  --h6-line-height: 1.4;
+  --h1-letter-spacing: 0;
+  --h2-letter-spacing: 0;
+  --h3-letter-spacing: 0;
+  --h4-letter-spacing: 0;
+  --h5-letter-spacing: 0;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 700;
+  --h6-weight: 700;
+  --list-indent: 30px;
   --list-indent-editing: 0.5em;
   --list-indent-source: 0;
   --background-primary: var(--quartzflow-bg-primary);
+  --canvas-background: color-mix(in srgb, var(--text-normal) 3%, var(--background-primary));
+  --canvas-card-label-color: var(--text-muted);
   --background-primary-alt: var(--quartzflow-bg-primary-alt);
   --background-secondary: var(--quartzflow-bg-secondary);
-  --background-secondary-alt: var(--quartzflow-bg-secondary-alt);
   --background-modifier-border: var(--quartzflow-border);
   --background-modifier-border-hover: color-mix(in srgb, var(--quartzflow-border) 75%, var(--quartzflow-gold));
   --background-modifier-border-focus: var(--quartzflow-gold);
-  --background-modifier-form-field: var(--quartzflow-input-bg);
   --background-modifier-hover: var(--quartzflow-hover-bg);
   --background-modifier-active-hover: var(--quartzflow-active-bg);
   --text-normal: var(--quartzflow-text-normal);
   --text-muted: var(--quartzflow-text-muted);
   --text-faint: var(--quartzflow-text-faint);
   --text-on-accent: var(--quartzflow-text-on-accent);
-  --text-accent: var(--quartzflow-link-color);
-  --text-accent-hover: color-mix(in srgb, var(--quartzflow-link-color) 80%, var(--quartzflow-blue));
-  --interactive-normal: var(--quartzflow-bg-secondary-alt);
-  --interactive-hover: var(--quartzflow-hover-bg);
-  --interactive-accent: var(--quartzflow-gold);
-  --interactive-accent-hover: color-mix(in srgb, var(--quartzflow-gold) 84%, var(--quartzflow-yellow));
+  --text-accent-hover: color-mix(in srgb, var(--text-accent) 80%, var(--text-normal));
+  --text-highlight-bg: var(--quartzflow-highlight-bg);
   --link-color: var(--quartzflow-link-color);
-  --link-weight: 700;
-  --link-color-hover: color-mix(in srgb, var(--quartzflow-link-color) 85%, var(--quartzflow-blue));
+  --link-decoration: none;
+  --link-external-decoration: none;
+  --link-color-hover: var(--text-accent-hover);
+  --link-unresolved-opacity: 0.9;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--link-color);
   --link-external-color: var(--quartzflow-link-color);
   --link-external-color-hover: var(--link-color-hover);
   --tag-color: var(--quartzflow-code-link);
+  --tag-color-hover: var(--tag-color);
+  --tag-radius: var(--radius-s);
+  --tag-padding-y: 0.12em;
+  --tag-padding-x: 0.45em;
   --tag-background: color-mix(in srgb, var(--quartzflow-code-link) 12%, transparent);
   --tag-background-hover: color-mix(in srgb, var(--quartzflow-code-link) 20%, transparent);
+  --code-size: 0.875em;
+  --code-radius: var(--quartzflow-radius-code);
   --code-normal: var(--quartzflow-code-orange);
   --code-background: var(--quartzflow-code-bg);
-  --code-comment: var(--quartzflow-text-muted);
-  --code-function: var(--quartzflow-blue);
-  --code-important: var(--quartzflow-red);
-  --code-keyword: var(--quartzflow-red);
+  --code-comment: var(--quartzflow-code-comment);
+  --code-function: var(--quartzflow-code-function);
+  --code-important: var(--quartzflow-code-keyword);
+  --code-keyword: var(--quartzflow-code-keyword);
   --code-operator: var(--quartzflow-text-muted);
-  --code-property: var(--quartzflow-green);
+  --code-property: var(--quartzflow-code-property);
   --code-punctuation: var(--quartzflow-text-muted);
   --code-string: var(--quartzflow-code-link);
-  --code-tag: var(--quartzflow-red);
-  --code-value: var(--quartzflow-yellow);
+  --code-tag: var(--quartzflow-code-tag);
+  --code-value: var(--quartzflow-code-value);
+  --blockquote-border-thickness: 3px;
   --blockquote-border-color: var(--quartzflow-blockquote-accent-color);
   --blockquote-background-color: var(--quartzflow-blockquote-bg);
+  --blockquote-color: var(--quartzflow-blockquote-text);
+  --callout-radius: var(--radius-m);
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.32;
   --table-border-color: var(--quartzflow-border);
-  --table-header-background: var(--quartzflow-table-header-bg);
-  --table-row-alt-background: var(--quartzflow-table-alt-bg);
+  --table-line-height: var(--line-height-normal);
+  --table-header-weight: 700;
+  --table-header-background: color-mix(in srgb, var(--quartzflow-table-header-bg) calc(var(--quartzflow-table-style-strength, 1) * 100%), transparent);
+  --table-row-alt-background: var(--table-background);
+  --quartzflow-table-stripe: color-mix(in srgb, var(--quartzflow-table-alt-bg) calc(var(--quartzflow-table-style-strength, 1) * 100%), transparent);
+  --table-header-background-hover: var(--quartzflow-table-header-hover-bg);
+  --table-row-background-hover: var(--quartzflow-table-hover-bg);
+  --table-row-alt-background-hover: var(--table-row-background-hover);
   --divider-color: var(--quartzflow-border-subtle);
   --tab-container-background: var(--quartzflow-bg-secondary);
   --tab-text-color: var(--quartzflow-text-muted);
@@ -731,13 +931,39 @@ body {
   --modal-background: var(--quartzflow-modal-bg);
   --modal-border-color: var(--quartzflow-border);
   --prompt-border-color: var(--quartzflow-border);
-  --background-modifier-box-shadow: rgba(var(--quartzflow-shadow-color), var(--quartzflow-shadow-alpha));
   --radius-s: var(--quartzflow-radius-small);
   --radius-m: var(--quartzflow-radius-base);
   --radius-l: calc(var(--quartzflow-radius-base) + 4px);
   --input-radius: var(--quartzflow-radius-small);
   --button-radius: var(--quartzflow-radius-small);
   --tab-radius-active: var(--quartzflow-radius-small);
+}
+
+/* Keep the theme stacks by default. Opting out restores Obsidian's
+   override → theme → system chain without changing vault preferences. */
+body:not(.quartzflow-use-app-fonts) {
+  --font-text: var(--font-text-theme);
+  --font-interface: var(--font-interface-theme);
+  --font-monospace: var(--font-monospace-theme);
+}
+
+/* Obsidian sets these colors on .theme-dark and .theme-light. */
+body:is(.theme-light, .theme-dark) {
+  --background-secondary-alt: var(--quartzflow-bg-secondary-alt);
+  --background-modifier-box-shadow: rgba(var(--quartzflow-shadow-color), var(--quartzflow-shadow-alpha));
+  --text-accent: var(--quartzflow-link-color);
+  --interactive-accent: var(--quartzflow-gold);
+  --interactive-accent-hover: color-mix(in srgb, var(--quartzflow-gold) 88%, var(--text-normal));
+}
+
+body:not(.is-mobile) {
+  --background-modifier-form-field: var(--quartzflow-input-bg);
+  --interactive-normal: var(--quartzflow-bg-secondary-alt);
+  --interactive-hover: var(--quartzflow-hover-bg);
+}
+
+body.is-mobile {
+  --font-preferred-size: calc(var(--quartzflow-text-size, var(--font-text-size, 16px)) * var(--preferred-text-scale, 1));
 }
 
 /* ============================================================
@@ -747,98 +973,116 @@ body {
    MARKDOWN CONTENT
    ============================================================ */
 
-.markdown-reading-view,
-.markdown-source-view,
+/* Escook's #write margins belong to the page, never to the sizer shared
+   with Canvas, hover previews and embedded notes. */
+body:not(.is-mobile) .workspace-leaf-content[data-type="markdown"] > .view-content {
+  /* Typora's 1100px #write includes its padding. Obsidian limits the
+     inner sizer after applying the page margins on its parent. */
+  --quartzflow-page-inset: 30px;
+  --file-margins: 20px var(--quartzflow-page-inset) 100px;
+  --file-line-width: calc(var(--quartzflow-reading-width) - 2 * var(--quartzflow-page-inset));
+}
+
 .markdown-preview-view,
-.markdown-rendered,
-.cm-editor {
-  font-family: var(--font-text);
-  color: var(--text-normal);
+.markdown-source-view.mod-cm6 {
   -webkit-font-smoothing: antialiased;
+  letter-spacing: 0;
 }
 
-.markdown-preview-sizer,
-.markdown-source-view.mod-cm6 .cm-contentContainer,
-.markdown-source-view.mod-cm6 .cm-content {
-  max-width: var(--quartzflow-reading-width);
-}
-
-.markdown-preview-sizer {
-  margin: 0 auto;
-  padding: var(--quartzflow-content-padding-y) var(--quartzflow-content-padding-x) 100px;
-}
-
-.markdown-source-view.mod-cm6 .cm-scroller {
-  font-family: var(--font-text);
-  line-height: var(--line-height-normal);
-}
-
-.markdown-source-view.mod-cm6 .cm-content {
-  margin: 0 auto;
-  padding: var(--quartzflow-content-padding-y) var(--quartzflow-content-padding-x) 100px;
-}
-
-.markdown-rendered p,
-.markdown-rendered ul,
-.markdown-rendered ol,
-.markdown-rendered dl,
-.markdown-rendered table,
-.markdown-rendered blockquote,
-.markdown-source-view.mod-cm6 .cm-line {
-  line-height: var(--line-height-normal);
+/* Typora's plain source editor uses the same face as fenced code. */
+.view-content > .markdown-source-view.mod-cm6:not(.is-live-preview, .mod-inside-iframe) > .cm-editor > .cm-scroller {
+  --font-text: var(--font-monospace);
+  font-family: var(--font-monospace);
 }
 
 .markdown-rendered p {
   word-spacing: 0.05rem;
 }
 
-.markdown-rendered li > ul,
-.markdown-rendered li > ol {
-  margin-block: 0;
+.markdown-reading-view > .markdown-rendered {
+  --list-spacing: 0;
+  --list-marker-color: var(--text-normal);
 }
 
-.markdown-rendered strong,
-.markdown-source-view .cm-strong {
-  font-weight: 700;
+.markdown-reading-view > .markdown-rendered :is(ul, ol) > li {
+  margin-inline-start: var(--list-indent);
+}
+
+.markdown-rendered li.task-list-item > .task-list-item-checkbox,
+.markdown-rendered li.task-list-item > p > .task-list-item-checkbox {
+  margin-inline-start: -1.3em;
+}
+
+.markdown-rendered ol > li {
+  text-indent: 0.5rem;
+}
+
+.markdown-rendered ol > li > :is(ul, ol, pre, blockquote, table) {
+  text-indent: 0;
+}
+
+.markdown-rendered dl {
+  margin-block: var(--p-spacing);
+}
+
+.markdown-rendered strong {
   padding-inline: 1px;
 }
 
-.markdown-rendered em,
-.markdown-source-view .cm-em {
+.markdown-rendered em {
   padding-inline: 2px 5px;
+}
+
+.markdown-rendered del {
+  padding: 1px 2px;
+}
+
+@media print {
+  html {
+    font-size: 13px;
+  }
+
+  .markdown-preview-view {
+    --font-preferred-size: 13px;
+    --table-text-size: 13px;
+    --table-header-size: 13px;
+    font-size: 13px;
+  }
+
+  .markdown-rendered :is(table, pre) {
+    break-inside: avoid;
+  }
+
+  .markdown-rendered .el-table,
+  .markdown-rendered pre {
+    overflow: visible;
+  }
+
+  .markdown-rendered pre,
+  .markdown-rendered pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* ============================================================
    src/04-editor/blockquote.css
    ============================================================ */
 .markdown-rendered blockquote,
-.markdown-source-view.mod-cm6 .HyperMD-quote {
-  border-left: 3px solid var(--blockquote-border-color);
-  color: var(--text-normal);
-  background-color: var(--blockquote-background-color);
-  border-radius: var(--radius-s);
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote {
+  font-size: 0.8125rem;
+  line-height: calc(1rem * var(--line-height-normal));
+  color: var(--blockquote-color);
 }
 
 .markdown-rendered blockquote {
   margin: 0.8em 0;
   padding: 10px 15px;
-  font-size: 0.9em;
+  border-radius: 3px;
 }
 
-.markdown-source-view.mod-cm6 .HyperMD-quote {
-  padding-inline-start: 15px;
-}
-
-body.quartzflow-blockquote-minimal .markdown-rendered blockquote,
-body.quartzflow-blockquote-minimal .markdown-source-view.mod-cm6 .HyperMD-quote {
-  background: transparent;
-}
-
-.callout {
-  border-radius: var(--radius-m);
-  border: 1px solid color-mix(in srgb, var(--callout-color) 36%, var(--quartzflow-border));
-  background-color: color-mix(in srgb, rgb(var(--callout-color)) 9%, var(--quartzflow-bg-secondary));
-  box-shadow: 0 2px 10px rgba(var(--quartzflow-shadow-color), calc(var(--quartzflow-shadow-alpha) * 0.65));
+body.quartzflow-blockquote-minimal {
+  --blockquote-background-color: transparent;
 }
 
 .callout-title {
@@ -851,125 +1095,165 @@ body.quartzflow-blockquote-minimal .markdown-source-view.mod-cm6 .HyperMD-quote 
 }
 
 /* ============================================================
+   src/04-editor/canvas.css
+   ============================================================ */
+/* Cards have their own viewport, adaptive padding and focused scrolling.
+   The embedded editor can live in a separate document. */
+.canvas-node,
+.markdown-source-view.mod-inside-iframe {
+  --p-spacing: 0.55em;
+  --heading-spacing: 0.8em;
+  --h1-size: 1.45em;
+  --h2-size: 1.3em;
+  --h3-size: 1.18em;
+  --code-radius: var(--radius-s);
+  --code-normal: var(--text-normal);
+  --code-background: color-mix(in srgb, var(--text-normal) 8%, transparent);
+  --code-white-space: pre-wrap;
+}
+
+.canvas-node .markdown-rendered pre {
+  margin-block: 0.5em;
+  padding: 0.65em 0.75em;
+  overflow-wrap: anywhere;
+}
+
+.canvas-node .markdown-rendered pre code {
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+
+/* The host chooses the label foreground based on each group's own color. */
+.canvas-group-label {
+  --text-on-accent: white;
+  --text-on-accent-inverted: black;
+}
+
+/* ============================================================
    src/04-editor/code.css
    ============================================================ */
-/* ============================================================
-   RICH MARKDOWN COMPONENTS
-   ============================================================ */
+/* Escook sets inline code in the text face and fenced code in monospace.
+   Leave the CM6 backticks, syntax runs and background layers to the editor. */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian :where(.cm-line:not(.HyperMD-codeblock)) span.cm-inline-code {
+  font-family: var(--font-text);
+}
 
-.markdown-rendered code,
-.markdown-source-view .cm-inline-code,
-.markdown-source-view .cm-hmd-codeblock,
-.cm-s-obsidian span.cm-inline-code {
+.markdown-rendered :not(pre) > code {
   margin-inline: 2px;
   padding: 2px 4px;
-  border-radius: var(--radius-s);
-  font-family: var(--font-monospace);
-  font-size: 0.9em;
-  color: var(--code-normal);
-  background-color: var(--code-background);
+  border-radius: 2px;
 }
 
 .markdown-rendered pre,
-.markdown-source-view.mod-cm6 .HyperMD-codeblock,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  --code-normal: var(--text-normal);
   font-family: var(--font-monospace);
-  font-size: 0.9em;
-  line-height: 2;
+  font-size: var(--code-size);
+  line-height: 1.55;
   color: var(--code-normal);
-  background-color: var(--code-background);
 }
 
 .markdown-rendered pre {
   position: relative;
-  margin: 0.8rem 0;
-  padding: 2.4rem 1rem 1rem;
-  border: 1px solid var(--quartzflow-border-subtle);
-  border-radius: var(--quartzflow-radius-code);
-  box-shadow: 0 0 8px rgba(var(--quartzflow-shadow-color), var(--quartzflow-code-shadow-alpha));
-  overflow: auto;
-}
-
-.markdown-rendered pre::before,
-.markdown-rendered pre::after,
-.markdown-rendered pre code::before {
-  content: "";
-  position: absolute;
-  top: 0.8rem;
-  display: block;
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 50%;
-  box-shadow: 0 0 5px rgba(var(--quartzflow-shadow-color), 0.24);
-}
-
-.markdown-rendered pre::before {
-  left: 1rem;
-  background-color: var(--quartzflow-red);
-}
-
-.markdown-rendered pre::after {
-  left: 2.2rem;
-  background-color: var(--quartzflow-yellow);
-}
-
-.markdown-rendered pre code::before {
-  left: 3.4rem;
-  background-color: var(--quartzflow-green);
-}
-
-body.quartzflow-no-code-dots .markdown-rendered pre {
-  padding-top: 1rem;
-}
-
-body.quartzflow-no-code-dots .markdown-rendered pre::before,
-body.quartzflow-no-code-dots .markdown-rendered pre::after,
-body.quartzflow-no-code-dots .markdown-rendered pre code::before {
-  display: none;
+  margin-block: 0.8rem;
+  padding: 0.85em 1em;
+  background-color: var(--code-background);
+  border-radius: var(--code-radius);
+  white-space: var(--code-white-space, pre-wrap);
+  overflow-x: auto;
 }
 
 .markdown-rendered pre code {
   display: block;
-  margin: 0;
   padding: 0;
+  border: 0;
   background: transparent;
-  border-radius: 0;
   color: inherit;
-  font-size: inherit;
+  font: inherit;
 }
 
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
-  border-top-left-radius: var(--quartzflow-radius-code);
-  border-top-right-radius: var(--quartzflow-radius-code);
-  padding-top: 0.8rem;
+/* Prism in reading view and CodeMirror in the editor use different names. */
+.markdown-rendered pre :is(.token.url, .token.attr-value),
+.cm-s-obsidian .HyperMD-codeblock span.cm-link {
+  --link-external-color: var(--code-string);
+  color: var(--code-string);
 }
 
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
-  border-bottom-left-radius: var(--quartzflow-radius-code);
-  border-bottom-right-radius: var(--quartzflow-radius-code);
-  padding-bottom: 0.8rem;
+.markdown-rendered pre .token.attr-name,
+.cm-s-obsidian .HyperMD-codeblock span.cm-attribute {
+  color: var(--code-property);
+}
+
+body.theme-light .markdown-rendered pre .token.tag > .token.punctuation,
+body.theme-light .cm-s-obsidian .HyperMD-codeblock span.cm-tag {
+  color: var(--code-tag);
+}
+
+/* Full note blocks use the original CodeMirror rhythm. Keep the compact
+   defaults above for every embedded view, including the Canvas editor. */
+:where(.markdown-reading-view) .markdown-rendered pre:not(:where(.markdown-embed *, .canvas-node *)),
+.view-content > .markdown-source-view.mod-cm6:not(.mod-inside-iframe) .cm-line.HyperMD-codeblock {
+  font-size: 0.9375em;
+  line-height: 2rem;
+}
+
+/* In a numbered tutorial the host otherwise removes all space between a
+   list instruction and its fenced example. */
+.markdown-reading-view > .markdown-rendered li > pre {
+  margin-block: 0.8rem;
+}
+
+@media screen {
+  :where(.markdown-reading-view) .markdown-rendered pre:not(:where(.markdown-embed *, .canvas-node *, .print *)) {
+    border: 1px solid var(--quartzflow-code-border);
+    padding: 1rem;
+    box-shadow: 0 0 3px rgba(var(--quartzflow-shadow-color), var(--quartzflow-code-shadow-alpha));
+  }
+
+  /* Only regular Live Preview fences have room for the window controls.
+     Source mode, quoted code and list markers retain native geometry. */
+  body:not(.quartzflow-no-code-dots, .print) {
+    & .markdown-reading-view .markdown-rendered pre:not(:where(.markdown-embed *, .canvas-node *)),
+    & .view-content > .markdown-source-view.is-live-preview:not(.mod-inside-iframe) .cm-line.HyperMD-codeblock-begin:not(.HyperMD-list-line, .HyperMD-quote) {
+      padding-block-start: 2rem;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0.7rem;
+        left: 1.2rem;
+        width: 0.9rem;
+        height: 0.9rem;
+        border-radius: 50%;
+        background: var(--quartzflow-red);
+        box-shadow: 1.3rem 0 var(--quartzflow-yellow), 2.6rem 0 var(--quartzflow-green);
+        filter: drop-shadow(0 0 2.5px rgba(var(--quartzflow-shadow-color), 0.2));
+        pointer-events: none;
+      }
+    }
+  }
 }
 
 /* ============================================================
    src/04-editor/embeds.css
    ============================================================ */
 .markdown-rendered .footnotes,
-.markdown-rendered .footnote-ref,
 .markdown-rendered .footnote-backref {
   color: var(--text-muted);
 }
 
 .markdown-rendered .footnote-ref,
-.markdown-rendered sup {
+.cm-s-obsidian span.cm-footref:not(.cm-formatting) {
   background-color: var(--code-background);
   color: var(--code-normal);
-  border-radius: var(--radius-s);
-  padding-inline: 3px;
 }
 
-.markdown-embed,
-.file-embed,
-.internal-embed {
+.markdown-rendered .footnote-ref .footnote-link {
+  color: inherit;
+}
+
+:is(.markdown-embed, .file-embed, .internal-embed):where(:not(.canvas-node-content)) {
   border-color: var(--quartzflow-border-subtle);
   border-radius: var(--radius-m);
   background-color: color-mix(in srgb, var(--quartzflow-bg-secondary) 55%, transparent);
@@ -984,96 +1268,67 @@ body.quartzflow-no-code-dots .markdown-rendered pre code::before {
 /* ============================================================
    src/04-editor/headings.css
    ============================================================ */
-/* Use the native spacing token so headings after paragraphs, lists and
-   other blocks follow the same rhythm as consecutive headings. */
+/* The host applies --hN-size to headings and to the entire CodeMirror line.
+   Decorating only the title text keeps links and formatting tokens aligned. */
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
-  margin-block: var(--heading-spacing) 0.45rem;
+  --code-size: 1em;
+  margin-block: var(--heading-spacing) 1rem;
+  overflow-wrap: anywhere;
 }
 
-/* Editor spacing belongs to the heading line, not its inline text spans. */
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
-  padding-top: 0.75rem;
+.markdown-source-view .HyperMD-header {
+  --code-size: 1em;
+  --p-spacing: 0.75rem;
 }
 
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header + .cm-line:not(.HyperMD-header):not(:has(> br:only-child)) {
-  padding-top: 0.25rem;
-}
-
-.markdown-rendered h1,
-.markdown-rendered h2,
-.markdown-rendered h3,
-.markdown-rendered h4,
-.markdown-rendered h5,
-.markdown-rendered h6,
-.markdown-source-view .cm-header-1,
-.markdown-source-view .cm-header-2,
-.markdown-source-view .cm-header-3,
-.markdown-source-view .cm-header-4,
-.markdown-source-view .cm-header-5,
-.markdown-source-view .cm-header-6 {
-  position: relative;
-  font-weight: 700;
-  line-height: 1.4;
-  cursor: text;
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view .HyperMD-header {
   text-shadow: 1px 1px 2px rgba(var(--quartzflow-shadow-color), var(--quartzflow-heading-shadow-alpha));
+}
+
+/* The host also reads --heading-spacing for headings following other blocks. */
+.markdown-rendered h1:where(:not(.markdown-embed *, .canvas-node *)) {
+  padding-block-end: 0.4rem;
+}
+
+.markdown-rendered h2:where(:not(.markdown-embed *, .canvas-node *)) {
+  --heading-spacing: 35px;
+  margin-block-end: 15px;
+}
+
+.markdown-rendered h2:where(:not(.markdown-embed *, .canvas-node *)),
+.view-content > .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+  padding-block-end: 0.5em;
+  border-bottom: 1px solid var(--quartzflow-heading-rule);
+}
+
+.markdown-rendered h3:where(:not(.markdown-embed *, .canvas-node *)) {
+  --heading-spacing: 20px;
+  margin-block-end: 7px;
 }
 
 .markdown-rendered h1,
 .markdown-source-view .cm-header-1 {
-  font-size: 2.2rem;
-  line-height: 1.3;
-  padding-bottom: 0.1em;
-  color: var(--h1-color);
   text-decoration-color: var(--quartzflow-heading-1-decoration);
 }
 
 .markdown-rendered h2,
 .markdown-source-view .cm-header-2 {
-  font-size: 1.75rem;
-  line-height: 1.225;
-  padding-bottom: 0.2em;
-  border-bottom: 1px solid var(--quartzflow-border);
-  color: var(--h2-color);
   text-decoration-color: var(--quartzflow-heading-2-decoration);
 }
 
 .markdown-rendered h3,
 .markdown-source-view .cm-header-3 {
-  font-size: 1.4rem;
-  line-height: 1.43;
-  color: var(--h3-color);
   text-decoration-color: var(--quartzflow-heading-3-decoration);
 }
 
 .markdown-rendered h4,
 .markdown-source-view .cm-header-4 {
-  font-size: 1.2rem;
-  color: var(--h4-color);
   text-decoration-color: var(--quartzflow-heading-4-decoration);
 }
 
-.markdown-rendered h5,
-.markdown-source-view .cm-header-5 {
-  font-size: 1rem;
-  color: var(--h5-color);
-  text-decoration-color: var(--quartzflow-heading-5-decoration);
-}
-
-.markdown-rendered h6,
-.markdown-source-view .cm-header-6 {
-  font-size: 1rem;
-  color: var(--text-muted);
-  text-decoration-color: var(--quartzflow-heading-6-decoration);
-}
-
-.markdown-rendered h1,
-.markdown-rendered h2,
-.markdown-rendered h3,
-.markdown-rendered h4,
-.markdown-source-view .cm-header-1,
-.markdown-source-view .cm-header-2,
-.markdown-source-view .cm-header-3,
-.markdown-source-view .cm-header-4 {
+.markdown-rendered :is(h1, h2, h3, h4),
+.markdown-source-view :is(.cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4) {
   text-decoration-line: var(--quartzflow-decoration-line);
   text-decoration-style: var(--quartzflow-decoration-style);
   text-decoration-thickness: var(--quartzflow-decoration-thick);
@@ -1081,29 +1336,35 @@ body.quartzflow-no-code-dots .markdown-rendered pre code::before {
   text-underline-offset: var(--quartzflow-underline-offset);
 }
 
-body.quartzflow-no-heading-underline .markdown-rendered h1,
-body.quartzflow-no-heading-underline .markdown-rendered h2,
-body.quartzflow-no-heading-underline .markdown-rendered h3,
-body.quartzflow-no-heading-underline .markdown-rendered h4,
-body.quartzflow-no-heading-underline .markdown-source-view .cm-header-1,
-body.quartzflow-no-heading-underline .markdown-source-view .cm-header-2,
-body.quartzflow-no-heading-underline .markdown-source-view .cm-header-3,
-body.quartzflow-no-heading-underline .markdown-source-view .cm-header-4 {
-  text-decoration-line: none;
+body.quartzflow-no-heading-underline {
+  --quartzflow-decoration-line: none;
 }
 
 /* ============================================================
    src/04-editor/links-tags.css
    ============================================================ */
-.markdown-rendered a,
-.markdown-rendered .internal-link,
-.markdown-source-view .cm-link,
-.markdown-source-view .cm-hmd-internal-link,
-.markdown-source-view .cm-url {
+body.quartzflow-bold-links {
+  --link-weight: 700;
+}
+
+.markdown-rendered :is(.internal-link, .external-link) {
   color: var(--link-color);
-  font-weight: var(--link-weight);
-  text-decoration: none;
+  font-weight: var(--link-weight, inherit);
   padding-inline: 2px;
+  text-decoration-line: var(--link-decoration);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+
+.markdown-rendered :is(h2, h3),
+.markdown-source-view :is(.HyperMD-header-2, .HyperMD-header-3) {
+  --link-color: var(--quartzflow-heading-link);
+  --link-external-color: var(--quartzflow-heading-link);
+}
+
+.markdown-rendered .internal-link.is-unresolved {
+  text-decoration-line: underline;
 }
 
 /* Bold text inside a link keeps the link's color in both modes. */
@@ -1111,12 +1372,15 @@ body.quartzflow-no-heading-underline .markdown-source-view .cm-header-4 {
   color: inherit;
 }
 
-.markdown-rendered a:hover,
-.markdown-rendered .internal-link:hover,
-.markdown-source-view .cm-link:hover,
-.markdown-source-view .cm-hmd-internal-link:hover {
+.markdown-rendered :is(.internal-link, .external-link):is(:hover, :focus-visible) {
   color: var(--link-color-hover);
-  text-decoration: underline;
+  text-decoration-line: underline;
+}
+
+.markdown-rendered :is(.internal-link, .external-link, a.tag):focus-visible {
+  outline: 2px solid var(--background-modifier-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
 }
 
 /* Reserve the icon width plus a half-em gap after the label. */
@@ -1133,16 +1397,15 @@ body.quartzflow-no-heading-underline .markdown-source-view .cm-header-4 {
   background-position: left center;
 }
 
-.markdown-rendered .tag,
-.markdown-source-view .cm-hashtag {
+.markdown-rendered a.tag {
   color: var(--tag-color);
   background: var(--tag-background);
-  border-radius: var(--radius-s);
-  padding: 1px 6px;
+  border-radius: var(--tag-radius);
+  padding: var(--tag-padding-y) var(--tag-padding-x);
   text-decoration: none;
 }
 
-.markdown-rendered .tag:hover {
+.markdown-rendered a.tag:is(:hover, :focus-visible) {
   background: var(--tag-background-hover);
 }
 
@@ -1158,97 +1421,97 @@ body.quartzflow-no-heading-underline .markdown-source-view .cm-header-4 {
   border: 0 none;
 }
 
+body.theme-light .markdown-rendered hr,
+body.theme-light .markdown-source-view .hr.cm-line hr {
+  background-color: #e7e7e7;
+}
+
 .markdown-rendered mark,
 .markdown-source-view .cm-highlight {
-  color: var(--quartzflow-text-normal);
-  background-color: var(--quartzflow-highlight-bg);
-  border-radius: var(--radius-s);
-  padding: 2px 4px;
-  margin-inline: 2px;
+  background-color: var(--highlight-background, var(--text-highlight-bg));
+  border-radius: 2px;
   font-weight: 500;
 }
 
-.markdown-rendered del,
-.markdown-source-view .cm-strikethrough {
-  padding-inline: 1px 2px;
+.markdown-rendered mark {
+  margin-inline: 2px;
+  padding: 2px 4px;
 }
 
-.markdown-rendered img {
-  border-radius: var(--quartzflow-image-radius, 8px);
-  border: 1px dashed var(--quartzflow-border-subtle);
+body.theme-light .markdown-rendered mark {
+  color: #222222;
 }
 
-.markdown-rendered .task-list-item-checkbox,
-.markdown-source-view .task-list-item-checkbox {
-  border-color: var(--quartzflow-border);
-  border-radius: 4px;
+.markdown-rendered,
+.markdown-source-view.mod-cm6 {
+  --image-radius: var(--quartzflow-image-radius, 8px);
 }
 
-.markdown-rendered .task-list-item-checkbox:checked,
-.markdown-source-view .task-list-item-checkbox:checked {
-  background-color: var(--interactive-accent);
-  border-color: var(--interactive-accent);
+.markdown-rendered img:where(:not(.emoji, .canvas-node *)),
+.cm-content .image-embed .image-wrapper img:where(:not(.canvas-node *, .mod-inside-iframe *)) {
+  border-radius: var(--image-radius);
+  border: 1px dashed var(--quartzflow-bg-tertiary);
 }
 
-.metadata-container,
-.metadata-properties,
-.metadata-property {
-  border-color: var(--quartzflow-border-subtle);
+/* Only note properties correspond to Typora's meta block. The Properties
+   sidebar, Bases and embedded notes have their own compact controls. */
+.workspace-leaf-content[data-type="markdown"] > .view-content {
+  --metadata-background: var(--quartzflow-metadata-bg);
+  --metadata-border-radius: 5px;
+  --metadata-border-width: 0;
+  --metadata-padding: 1rem;
+  --metadata-label-font-size: calc(var(--font-preferred-size) * 0.85);
+  --metadata-input-font-size: var(--metadata-label-font-size);
 }
 
-.metadata-container {
-  background: color-mix(in srgb, var(--quartzflow-bg-secondary) 55%, transparent);
-  border-radius: var(--radius-m);
-  padding: 8px 10px;
+.view-content > .markdown-source-view.mod-cm6 .cm-line:has(> .cm-hmd-frontmatter) {
+  line-height: 1.45;
+  background: var(--quartzflow-metadata-bg);
 }
 
-.metadata-property-key,
-.metadata-property-value {
-  color: var(--text-muted);
+.view-content > .markdown-source-view.mod-cm6 .cm-hmd-frontmatter {
+  font-size: 85%;
 }
 
 /* ============================================================
    src/04-editor/table.css
    ============================================================ */
+.markdown-rendered .el-table {
+  overflow-x: auto;
+  margin-block: var(--p-spacing);
+}
+
 .markdown-rendered table {
   width: 100%;
-  margin: 0.8em 0;
-  padding: 0;
-  border-collapse: collapse;
-  border-spacing: 0;
-  word-break: initial;
+}
+
+.markdown-rendered .el-table > table {
+  margin-block: 0;
+}
+
+.markdown-rendered th,
+.cm-html-embed th {
+  line-height: var(--table-line-height);
 }
 
 .markdown-rendered table tr {
-  border-top: 1px solid var(--table-border-color);
   transition: background-color 0.15s ease;
 }
 
-.markdown-rendered table tr:nth-child(2n) {
-  background-color: color-mix(in srgb, var(--table-row-alt-background) calc(var(--quartzflow-table-style-strength, 1) * 100%), transparent);
+/* Escook shades the even rows. Obsidian normally shades the odd ones. */
+:is(.markdown-rendered, .cm-html-embed) tbody tr:nth-child(even) {
+  background-color: var(--quartzflow-table-stripe);
 }
 
-.markdown-rendered table tbody tr:is(:hover, :focus-within) {
-  background-color: var(--quartzflow-table-hover-bg);
+:is(.markdown-rendered, .cm-html-embed) tbody tr:is(:hover, :focus-within) {
+  background-color: var(--table-row-background-hover);
 }
 
-.markdown-rendered table th,
-.markdown-rendered table td {
-  margin: 0;
+/* Keep alignment and editable cell geometry under Obsidian's control. */
+:is(.markdown-rendered, .cm-html-embed) :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
   padding: 6px 13px;
-  border: 1px solid var(--table-border-color);
-  text-align: left;
-  vertical-align: top;
   overflow-wrap: anywhere;
-}
-
-.markdown-rendered table th {
-  font-weight: 700;
-  background-color: color-mix(in srgb, var(--table-header-background) calc(var(--quartzflow-table-style-strength, 1) * 100%), transparent);
-}
-
-.markdown-rendered table thead tr:hover th {
-  background-color: var(--quartzflow-table-header-hover-bg);
 }
 
 .markdown-rendered table caption {
@@ -1428,27 +1691,85 @@ body.quartzflow-density-comfortable {
 /* ============================================================
    src/05-app/titlebar-tabs.css
    ============================================================ */
-.workspace-tab-header-container {
-  height: var(--quartzflow-tab-height-effective);
-  background-color: var(--tab-container-background);
-  border-bottom: 1px solid var(--background-modifier-border);
+/* The ribbon, tab strips, sidebar toggles and integrated window controls
+   share this height. Leave the native macOS traffic light offsets intact. */
+body:not(.is-mobile, .mod-macos.is-hidden-frameless) {
+  --header-height: calc(var(--quartzflow-tab-height-effective) + var(--size-4-1));
 }
 
-.workspace-tab-header {
-  height: var(--quartzflow-tab-height-effective);
-  color: var(--tab-text-color);
-  border-radius: var(--tab-radius-active) var(--tab-radius-active) 0 0;
+body:not(.is-mobile) {
+  --tab-outline-color: var(--background-modifier-border);
 }
 
-.workspace-tab-header:hover {
-  color: var(--text-normal);
-  background-color: var(--background-modifier-hover);
+/* Center the controls within the same space above the bottom rule. The
+   host owns horizontal scrolling, drag regions and window button insets. */
+body:not(.is-mobile) :is(.sidebar-toggle-button, .workspace-tab-header-new-tab, .workspace-tab-header-tab-list) {
+  align-items: center;
+  padding-block: 0;
 }
 
-.workspace-tab-header.is-active {
-  color: var(--tab-text-color-active);
-  background-color: var(--background-primary);
-  box-shadow: inset 0 -2px 0 var(--interactive-accent);
+body:not(.is-mobile) :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
+  min-width: 0;
+  margin-block: 0;
+  padding-block: 0;
+  align-items: center;
+}
+
+body:not(.is-mobile) :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-inner {
+  padding-block: var(--size-2-2);
+}
+
+/* Keep the existing indicator on lower splits only. */
+body:not(.is-mobile) :is(.mod-primary-split, .mod-secondary-split) :where(.workspace-tabs:not(.mod-top)) .workspace-tab-header.is-active {
+  box-shadow: inset 0 -2px 0 var(--text-normal);
+}
+
+/* Only the top row of panel icons gets the tinted selection. Keep the
+   native hit area, keyboard outline and the main document tabs intact. */
+body:not(.is-mobile) .mod-sidedock .workspace-tabs.mod-top .workspace-tab-header.is-active {
+  background-color: color-mix(in srgb, var(--quartzflow-gold) 19%, var(--background-primary));
+  border-radius: clamp(5px, var(--radius-m), 9px);
+
+  & .workspace-tab-header-inner-icon {
+    color: color-mix(in srgb, var(--quartzflow-gold) 60%, var(--text-normal));
+    opacity: 1;
+  }
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--quartzflow-gold) 27%, var(--background-primary));
+  }
+}
+
+/* Align the side tools with the note toolbar. A narrow dock can wrap
+   its controls onto a second line without shrinking the hit targets. */
+body:not(.is-mobile) .mod-sidedock .workspace-leaf-content > .nav-header {
+  padding-block: 0;
+
+  & > .nav-buttons-container {
+    min-height: var(--header-height);
+    align-items: center;
+    align-content: center;
+  }
+}
+
+/* Mark the boundary of the native control groups without reserving any
+   additional width or intercepting clicks at the window edge. */
+body:not(.is-mobile) .workspace-ribbon .sidebar-toggle-button::after,
+body.is-hidden-frameless:is(.mod-windows, .mod-linux):not(.is-fullscreen, .starter, .is-popout-modal) .titlebar-button-container.mod-right::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--size-4-2);
+  width: var(--border-width);
+  background-color: var(--background-modifier-border);
+  pointer-events: none;
+}
+
+.workspace-ribbon .sidebar-toggle-button::after {
+  inset-inline-end: 0;
+}
+
+.titlebar-button-container.mod-right::before {
+  inset-inline-start: 0;
 }
 
 .workspace-tab-header-inner-title {
@@ -1458,6 +1779,14 @@ body.quartzflow-density-comfortable {
 .view-header {
   background-color: var(--background-primary);
   border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* A full-height note can shrink its header by a fractional amount.
+   Keep the icon centers aligned with the ribbon and both dock toolbars. */
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
+  flex-shrink: 0;
+  border-bottom: none;
+  box-shadow: inset 0 -1px var(--background-modifier-border);
 }
 
 .view-header-title,
@@ -1474,83 +1803,9 @@ body.quartzflow-density-comfortable {
 /* ============================================================
    src/06-components/forms.css
    ============================================================ */
-.prompt-input,
-input[type='text'],
-input[type='search'],
-input[type='email'],
-input[type='password'],
-input[type='number'],
-textarea,
-select,
-.dropdown {
-  color: var(--text-normal);
-  background-color: var(--background-modifier-form-field);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--input-radius);
-  font-family: var(--font-interface);
-}
-
-.prompt-input:focus,
-input[type='text']:focus,
-input[type='search']:focus,
-input[type='email']:focus,
-input[type='password']:focus,
-input[type='number']:focus,
-textarea:focus,
-select:focus,
-.dropdown:focus {
-  border-color: var(--background-modifier-border-focus);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--interactive-accent) 22%, transparent);
-}
-
-button,
-.mod-cta,
-.mod-warning,
-.checkbox-container,
-input[type='range'] {
-  font-family: var(--font-interface);
-}
-
-button,
-.mod-cta {
-  border-radius: var(--button-radius);
-}
-
-button:not(.clickable-icon) {
-  color: var(--text-normal);
-  background-color: var(--interactive-normal);
-  border: 1px solid var(--background-modifier-border);
-}
-
-button:not(.clickable-icon):hover {
-  background-color: var(--interactive-hover);
-  border-color: var(--background-modifier-border-hover);
-}
-
-button.mod-cta {
-  color: var(--text-on-accent);
-  background-color: var(--interactive-accent);
-  border-color: var(--interactive-accent);
-}
-
-button.mod-cta:hover {
-  background-color: var(--interactive-accent-hover);
-}
-
-.checkbox-container {
-  background-color: var(--background-modifier-form-field);
-  border: 1px solid var(--background-modifier-border);
-}
-
-.checkbox-container.is-enabled {
-  background-color: var(--interactive-accent);
-  border-color: var(--interactive-accent);
-}
-
-input[type='range'] {
-  accent-color: var(--interactive-accent);
-}
-
+/* Use the native control states so warning, loading, icon and copy
+   buttons keep their own foreground, background and focus indicators. */
+input[type='range'],
 input[type='checkbox'] {
   accent-color: var(--interactive-accent);
 }
@@ -1558,6 +1813,10 @@ input[type='checkbox'] {
 /* ============================================================
    src/06-components/menu.css
    ============================================================ */
+body.theme-light.mod-macos .menu {
+  --background-modifier-hover: #e6f0fe;
+}
+
 .suggestion-item,
 .menu-item,
 .prompt-results .suggestion-item {
@@ -1607,6 +1866,20 @@ input[type='checkbox'] {
 
 .modal {
   background-color: var(--modal-background);
+}
+
+body.theme-light .prompt {
+  background-color: var(--background-primary-alt);
+  border-color: #ddd;
+}
+
+body.theme-light .prompt-results .suggestion-item {
+  border: 1px solid transparent;
+}
+
+body.theme-light .prompt-results .suggestion-item:not(.is-selected, :hover) {
+  background-color: #fafafa;
+  border-color: #fefefe #e5e5e5 #e5e5e5 #eee;
 }
 
 .modal-title,
@@ -1667,29 +1940,108 @@ input[type='checkbox'] {
   color: var(--text-muted);
 }
 
-/* ============================================================
-   QuartzFlow STYLE SETTINGS CATEGORIES
-   Theme-owned headings share the category styling, including
-   the nested sections defined in 00-settings.css.
-   ============================================================ */
+/* Keep the plugin's other themes and snippets on their native layout. */
+.style-settings-heading[data-id="quartzflow"][data-level="0"] + .style-settings-container {
+  container: quartzflow-settings / inline-size;
+  padding-inline-start: 0;
 
-.style-settings-heading[data-id^="quartzflow-"][data-id$="-heading"] {
-  margin-top: 18px;
-  padding: 6px 10px 6px 12px;
-  border-bottom: none;
-  border-left: 3px solid var(--quartzflow-gold);
-  border-radius: var(--quartzflow-radius-small);
-  background-color: color-mix(in srgb, var(--quartzflow-gold) 8%, transparent);
+  & .style-settings-heading {
+    margin-block: 8px 0;
+    padding: 8px 12px;
+    border-block: none;
+    border-radius: var(--quartzflow-radius-small);
+  }
+
+  & .style-settings-heading[data-level="1"] {
+    border-inline-start: 3px solid var(--quartzflow-gold);
+    background-color: color-mix(in srgb, var(--quartzflow-gold) 10%, transparent);
+  }
+
+  & .style-settings-heading[data-level="2"] {
+    background-color: var(--background-secondary);
+  }
+
+  & .style-settings-heading:hover {
+    background-color: color-mix(in srgb, var(--quartzflow-gold) 18%, transparent);
+  }
+
+  & .style-settings-heading:not(.is-collapsed) {
+    margin-block-end: 8px;
+  }
+
+  & .style-settings-heading .setting-item-name {
+    color: var(--text-normal);
+    font-weight: 650;
+  }
+
+  & .style-settings-collapse-indicator {
+    margin-inline-start: 0;
+    color: var(--text-muted);
+  }
+
+  & .style-settings-container {
+    padding-block-end: 4px;
+  }
+
+  & .setting-item-info {
+    min-width: 0;
+  }
+
+  & .setting-item-description {
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  & input[type="range"] {
+    width: clamp(120px, 26cqi, 180px);
+  }
+
+  /* Match the plugin defaults when a value has never been set or is reset. */
+  & [data-id="quartzflow-elastic-bend"] {
+    --quartzflow-readout: var(--quartzflow-elastic-bend, 42);
+    --quartzflow-unit: " px";
+  }
+
+  & [data-id="quartzflow-elastic-follow"] {
+    --quartzflow-readout: var(--quartzflow-elastic-follow, 7);
+  }
+
+  & [data-id="quartzflow-elastic-speed"] {
+    --quartzflow-readout: var(--quartzflow-elastic-speed, 5);
+  }
+
+  & [data-id="quartzflow-elastic-damping"] {
+    --quartzflow-readout: var(--quartzflow-elastic-damping, 5);
+  }
+
+  & [data-id^="quartzflow-elastic-"] .setting-item-control:has(input[type="range"])::before {
+    counter-reset: quartzflow-value var(--quartzflow-readout);
+    content: counter(quartzflow-value) var(--quartzflow-unit, " / 10");
+    min-width: 3.5em;
+    text-align: end;
+    color: var(--text-normal);
+    font-size: var(--font-ui-small);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
 }
 
-.style-settings-heading[data-id^="quartzflow-"][data-id$="-heading"] .setting-item-name {
-  font-size: 1.05em;
-  font-weight: 700;
-  color: var(--quartzflow-gold);
-}
+@container quartzflow-settings (max-width: 480px) {
+  .setting-item:not(.setting-item-heading):has(input[type="range"], input[type="text"], select) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
 
-.style-settings-heading[data-id^="quartzflow-"][data-id$="-heading"] .style-settings-collapse-indicator {
-  color: var(--quartzflow-gold);
+    & .setting-item-control {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    & :is(input, select) {
+      flex: 1;
+      min-width: 0;
+    }
+  }
 }
 
 /* ============================================================
@@ -1892,6 +2244,8 @@ input[type='checkbox'] {
   }
 
   body.quartzflow-elastic-dividers .workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-leaf-resize-handle.quartzflow-elastic-active {
+    /* Hide the straight divider at once so it never trails the moving curve. */
+    transition: none;
     overflow: visible;
     background-color: transparent;
     border-color: transparent;
@@ -2138,35 +2492,46 @@ body.is-grabbing .nav-files-container :is(.nav-file-title-content, .nav-folder-t
    QuartzFlow GRID BACKGROUND
    ============================================================ */
 
-body {
-  --quartzflow-grid-size: 20px;
-}
+@media screen {
+  body {
+    --quartzflow-grid-cell: clamp(8px, var(--quartzflow-grid-size, 20px), 64px);
+    --quartzflow-grid-ink: rgb(60 10 30 / clamp(0%, var(--quartzflow-grid-light-opacity, 4%), 100%));
+  }
 
-body.theme-light {
-  --quartzflow-grid-color: 60, 10, 30;
-  --quartzflow-grid-opacity: 0.04;
-}
+  body.theme-dark {
+    --quartzflow-grid-ink: rgb(255 255 255 / clamp(0%, var(--quartzflow-grid-dark-opacity, 5.5%), 100%));
+  }
 
-body.theme-dark {
-  --quartzflow-grid-color: 255, 255, 255;
-  --quartzflow-grid-opacity: 0.055;
-}
+  /* A shared origin keeps the lines continuous across adjoining panes. */
+  body.quartzflow-grid-all:not(.is-mobile) {
+    --quartzflow-grid-attachment: fixed;
+  }
 
-.workspace-leaf-content[data-type="markdown"] .view-content,
-.markdown-reading-view,
-.markdown-source-view.mod-cm6 .cm-scroller {
-  background-image: linear-gradient(
-      90deg,
-      rgba(var(--quartzflow-grid-color), var(--quartzflow-grid-opacity)) 3%,
-      transparent 0
-    ),
-    linear-gradient(
-      1turn,
-      rgba(var(--quartzflow-grid-color), var(--quartzflow-grid-opacity)) 3%,
-      transparent 0
-    );
-  background-size: var(--quartzflow-grid-size) var(--quartzflow-grid-size);
-  background-position: 50% 30%;
+  /* Without Style Settings, preserve Escook's single layer on the note.
+     Never paint nested editors, embeds or a Canvas card. */
+  :where(body:not(.quartzflow-no-grid, .quartzflow-grid-headings, .quartzflow-grid-header, .quartzflow-grid-sidebars)
+    .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view) > .markdown-preview-view,
+  :where(body:not(.quartzflow-no-grid, .quartzflow-grid-headings, .quartzflow-grid-header, .quartzflow-grid-sidebars)
+    .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor) > .cm-scroller,
+  :where(body.quartzflow-grid-headings .workspace-leaf-content[data-type="markdown"] > .view-content)
+    :is(.inline-title, .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6), .cm-content > .HyperMD-header):not(:where(.markdown-embed *, .canvas-node *)),
+  :where(body:is(.quartzflow-grid-header, .quartzflow-grid-document-header, .quartzflow-grid-all))
+    :is(.workspace-tab-header-container, .view-header, body:not(.is-hidden-frameless) > .titlebar),
+  :where(body:is(.quartzflow-grid-sidebars, .quartzflow-sidebar-grid, .quartzflow-grid-all)
+    :is(.mod-left-split, .mod-right-split) .workspace-leaf-content:not([data-type="markdown"], [data-type="canvas"])) >
+    :is(.view-content, .nav-files-container, .nav-header),
+  :where(body:is(.quartzflow-grid-sidebars, .quartzflow-sidebar-grid, .quartzflow-grid-all))
+    :is(.workspace-ribbon, .workspace-sidedock-vault-profile),
+  :where(body.quartzflow-grid-all) :is(.status-bar, .workspace-leaf-content[data-type="empty"] > .view-content) {
+    /* Bound the stroke too so that small cells stay visible and large
+       cells don't turn the lines into broad stripes. */
+    background-image:
+      linear-gradient(90deg, var(--quartzflow-grid-ink) clamp(0.6px, 3%, 1px), transparent 0),
+      linear-gradient(1turn, var(--quartzflow-grid-ink) clamp(0.6px, 3%, 1px), transparent 0);
+    background-size: var(--quartzflow-grid-cell) var(--quartzflow-grid-cell);
+    background-position: 50% 30%;
+    background-attachment: var(--quartzflow-grid-attachment, scroll);
+  }
 }
 
 /* ============================================================
@@ -2174,10 +2539,8 @@ body.theme-dark {
    ============================================================ */
 /* ============================================================
    QUIET OUTLINE — per-level rounded pills
-   - Pills: H1 blue / H2 yellow / H3 green / H4 red (heading tokens).
-     Each pill is a 4px-wide rounded block with a soft shadow, placed
-     in the indent gutter LEFT of the collapse arrow (matching the
-     reference design); the arrow sits between pill and title text.
+   - Pills: H1 blue / H2 yellow / H3 green / H4 red.
+     Each 5×10px marker sits just before the title text.
      H5+ gets no pill.
    - No CSS numbering: documents number their own headings.
    - The plugin's built-in indent guide lines are disabled.
@@ -2194,7 +2557,15 @@ body.theme-dark {
 }
 
 /* ---- Level pills on the title text (shadow + roomy gap) ---- */
-/* Small navigation markers can carry more color than text underlines. */
+body.theme-light :is(.quiet-outline, .workspace-leaf-content[data-type="outline"]) {
+  --quartzflow-heading-1-decoration: #21a4f1;
+}
+
+body.theme-light .workspace-leaf-content[data-type="outline"] .tree-item-self,
+body.theme-light .quiet-outline .n-tree-node-content__text {
+  color: var(--text-normal);
+}
+
 body.theme-dark :is(.quiet-outline, .workspace-leaf-content[data-type="outline"]) {
   --quartzflow-heading-1-decoration: color-mix(in srgb, var(--quartzflow-blue) 70%, var(--quartzflow-bg-primary));
   --quartzflow-heading-2-decoration: color-mix(in srgb, var(--quartzflow-yellow) 70%, var(--quartzflow-bg-primary));
@@ -2202,15 +2573,28 @@ body.theme-dark :is(.quiet-outline, .workspace-leaf-content[data-type="outline"]
   --quartzflow-heading-4-decoration: color-mix(in srgb, var(--quartzflow-red) 70%, var(--quartzflow-bg-primary));
 }
 
+:is(.quiet-outline .n-tree-node-content__text, .workspace-leaf-content[data-type="outline"] .tree-item-inner) {
+  font-family: Merriweather, PT Serif, Georgia, Times New Roman, STSong, Segoe UI Emoji, serif;
+  line-height: 1.5rem;
+}
+
+/* Underline the label on each wrapped line, leaving the marker and arrow clear. */
+.workspace-leaf-content[data-type="outline"] .tree-item-self:is(:hover, :focus-within, .has-focus) .tree-item-inner,
+.quiet-outline .n-tree-node:is(:hover, :focus-within, .n-tree-node--pending) .n-tree-node-content__text {
+  text-decoration: underline 1px currentColor;
+  text-underline-offset: 0.08em;
+  text-decoration-skip-ink: none;
+}
+
 .quiet-outline .n-tree-node-content:is(.level-1, .level-2, .level-3, .level-4) .n-tree-node-content__text::before {
   content: "";
   display: inline-block;
   width: 5px;
-  height: 0.95em;
+  height: 10px;
   border-radius: 2px;
   margin-right: 10px;
-  vertical-align: -0.15em;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  vertical-align: middle;
+  box-shadow: 1px 1px 2px rgba(var(--quartzflow-shadow-color), 0.2);
 }
 
 .quiet-outline .n-tree-node-content.level-1 .n-tree-node-content__text::before { background: var(--quartzflow-heading-1-decoration); }
@@ -2236,8 +2620,8 @@ body.theme-dark :is(.quiet-outline, .workspace-leaf-content[data-type="outline"]
 
 .workspace-leaf-content[data-type="outline"] .tree-item-children {
   border-inline-start: none;
-  padding-inline-start: calc(var(--nav-item-children-padding-start, var(--nav-item-children-padding-left)) + 6px);
-  margin-inline-start: calc(var(--nav-item-children-margin-start, var(--nav-item-children-margin-left)) + 6px);
+  padding-inline-start: 1em;
+  margin-inline-start: 0;
 }
 
 .workspace-leaf-content[data-type="outline"] .tree-item-self .tree-item-icon {
@@ -2259,9 +2643,9 @@ body.theme-dark :is(.quiet-outline, .workspace-leaf-content[data-type="outline"]
   transform: translateY(-50%);
   margin-inline-start: calc(-1 * var(--size-4-5));
   width: 5px;
-  height: 1em;
+  height: 10px;
   border-radius: 2px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  box-shadow: 1px 1px 2px rgba(var(--quartzflow-shadow-color), 0.2);
   pointer-events: none;
 }
 
@@ -2449,53 +2833,6 @@ body.theme-light .nav-files-container > div > .tree-item.nav-folder {
 
 body.theme-light .nav-files-container > div > .tree-item.nav-folder > .nav-folder-title {
   color: var(--quartzflow-folder-accent, #5d6d7e);
-}
-
-/* ============================================================
-   src/08-features/sidebar-grid.css
-   ============================================================ */
-/* ============================================================
-   QuartzFlow SIDEBAR GRID BACKGROUND
-   ============================================================ */
-
-body.theme-light {
-  --quartzflow-sidebar-grid-opacity: var(--quartzflow-grid-opacity);
-}
-
-body.theme-dark {
-  --quartzflow-sidebar-grid-opacity: var(--quartzflow-grid-opacity);
-}
-
-.mod-left-split,
-.mod-right-split,
-.workspace-ribbon,
-.mod-left-split .workspace-tabs,
-.mod-right-split .workspace-tabs,
-.mod-left-split .workspace-leaf,
-.mod-right-split .workspace-leaf,
-.mod-left-split .workspace-leaf-content,
-.mod-right-split .workspace-leaf-content,
-.mod-left-split .view-content,
-.mod-right-split .view-content,
-.nav-files-container,
-.search-result-container,
-.outline,
-.outline .tree-item,
-.backlink-pane,
-.outgoing-link-pane,
-.tag-container {
-  background-image: linear-gradient(
-      90deg,
-      rgba(var(--quartzflow-grid-color), var(--quartzflow-sidebar-grid-opacity)) 3%,
-      transparent 0
-    ),
-    linear-gradient(
-      1turn,
-      rgba(var(--quartzflow-grid-color), var(--quartzflow-sidebar-grid-opacity)) 3%,
-      transparent 0
-    );
-  background-size: var(--quartzflow-grid-size) var(--quartzflow-grid-size);
-  background-position: 50% 30%;
 }
 
 /* ============================================================
@@ -2687,34 +3024,15 @@ body.is-grabbing .nav-files-container .nav-folder {
    FINAL SAFEGUARDS
    ============================================================ */
 
-body.theme-light {
-  --h1-color: #000000;
-  --h2-color: #000000;
-  --h3-color: #000000;
-  --h4-color: #000000;
-  --h5-color: #000000;
-  --h6-color: #777777;
-}
+/* Obsidian zeroes the first block's margin after its virtual scroll
+   spacer or inline title. Escook keeps that space inside #write. */
+.markdown-reading-view > .markdown-rendered > .markdown-preview-section >
+  :is(.markdown-preview-pusher, .mod-ui) + div:not(.mod-ui) {
+  & > :is(h1, h2, h3, h4, h5, h6):first-child {
+    margin-block-start: var(--heading-spacing);
+  }
 
-body.theme-dark {
-  --h1-color: var(--quartzflow-dark-heading-color, #b8c2cf);
-  --h2-color: var(--quartzflow-dark-heading-color, #b8c2cf);
-  --h3-color: var(--quartzflow-dark-heading-color, #b8c2cf);
-  --h4-color: var(--quartzflow-dark-heading-color, #b8c2cf);
-  --h5-color: var(--quartzflow-dark-heading-color, #b8c2cf);
-  --h6-color: var(--text-muted);
-}
-
-.is-flashing {
-  background-color: color-mix(in srgb, var(--interactive-accent) 22%, transparent);
-}
-
-::selection {
-  background-color: color-mix(in srgb, var(--interactive-accent) 32%, transparent);
-}
-
-.print .markdown-rendered,
-.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
-.markdown-source-view.mod-cm6.is-readable-line-width .cm-content {
-  max-width: var(--quartzflow-reading-width);
+  & > :is(ul, ol):first-child {
+    margin-block-start: 30px;
+  }
 }

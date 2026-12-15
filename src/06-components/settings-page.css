@@ -37,27 +37,106 @@
   color: var(--text-muted);
 }
 
-/* ============================================================
-   QuartzFlow STYLE SETTINGS CATEGORIES
-   Theme-owned headings share the category styling, including
-   the nested sections defined in 00-settings.css.
-   ============================================================ */
+/* Keep the plugin's other themes and snippets on their native layout. */
+.style-settings-heading[data-id="quartzflow"][data-level="0"] + .style-settings-container {
+  container: quartzflow-settings / inline-size;
+  padding-inline-start: 0;
 
-.style-settings-heading[data-id^="quartzflow-"][data-id$="-heading"] {
-  margin-top: 18px;
-  padding: 6px 10px 6px 12px;
-  border-bottom: none;
-  border-left: 3px solid var(--quartzflow-gold);
-  border-radius: var(--quartzflow-radius-small);
-  background-color: color-mix(in srgb, var(--quartzflow-gold) 8%, transparent);
+  & .style-settings-heading {
+    margin-block: 8px 0;
+    padding: 8px 12px;
+    border-block: none;
+    border-radius: var(--quartzflow-radius-small);
+  }
+
+  & .style-settings-heading[data-level="1"] {
+    border-inline-start: 3px solid var(--quartzflow-gold);
+    background-color: color-mix(in srgb, var(--quartzflow-gold) 10%, transparent);
+  }
+
+  & .style-settings-heading[data-level="2"] {
+    background-color: var(--background-secondary);
+  }
+
+  & .style-settings-heading:hover {
+    background-color: color-mix(in srgb, var(--quartzflow-gold) 18%, transparent);
+  }
+
+  & .style-settings-heading:not(.is-collapsed) {
+    margin-block-end: 8px;
+  }
+
+  & .style-settings-heading .setting-item-name {
+    color: var(--text-normal);
+    font-weight: 650;
+  }
+
+  & .style-settings-collapse-indicator {
+    margin-inline-start: 0;
+    color: var(--text-muted);
+  }
+
+  & .style-settings-container {
+    padding-block-end: 4px;
+  }
+
+  & .setting-item-info {
+    min-width: 0;
+  }
+
+  & .setting-item-description {
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  & input[type="range"] {
+    width: clamp(120px, 26cqi, 180px);
+  }
+
+  /* Match the plugin defaults when a value has never been set or is reset. */
+  & [data-id="quartzflow-elastic-bend"] {
+    --quartzflow-readout: var(--quartzflow-elastic-bend, 42);
+    --quartzflow-unit: " px";
+  }
+
+  & [data-id="quartzflow-elastic-follow"] {
+    --quartzflow-readout: var(--quartzflow-elastic-follow, 7);
+  }
+
+  & [data-id="quartzflow-elastic-speed"] {
+    --quartzflow-readout: var(--quartzflow-elastic-speed, 5);
+  }
+
+  & [data-id="quartzflow-elastic-damping"] {
+    --quartzflow-readout: var(--quartzflow-elastic-damping, 5);
+  }
+
+  & [data-id^="quartzflow-elastic-"] .setting-item-control:has(input[type="range"])::before {
+    counter-reset: quartzflow-value var(--quartzflow-readout);
+    content: counter(quartzflow-value) var(--quartzflow-unit, " / 10");
+    min-width: 3.5em;
+    text-align: end;
+    color: var(--text-normal);
+    font-size: var(--font-ui-small);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
 }
 
-.style-settings-heading[data-id^="quartzflow-"][data-id$="-heading"] .setting-item-name {
-  font-size: 1.05em;
-  font-weight: 700;
-  color: var(--quartzflow-gold);
-}
+@container quartzflow-settings (max-width: 480px) {
+  .setting-item:not(.setting-item-heading):has(input[type="range"], input[type="text"], select) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
 
-.style-settings-heading[data-id^="quartzflow-"][data-id$="-heading"] .style-settings-collapse-indicator {
-  color: var(--quartzflow-gold);
+    & .setting-item-control {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    & :is(input, select) {
+      flex: 1;
+      min-width: 0;
+    }
+  }
 }

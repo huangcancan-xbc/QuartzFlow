@@ -2,6 +2,38 @@ const { Plugin } = require("obsidian");
 
 const HANDLE = ".workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-leaf-resize-handle";
 const ACTIVE = "quartzflow-elastic-active";
+const DEFAULT_FOLLOW_MS = 34;
+const REVERSAL_PX = 2;
+const SPRING_FREQUENCY = 16; // radians per second
+const DEFAULT_DAMPING = 4.5;
+
+function readMotion(style) {
+  function read(name, fallback, min = 1, max = 10) {
+    const raw = style.getPropertyValue("--quartzflow-elastic-" + name).trim();
+    const value = Number(raw);
+    if (!/^[+-]?(?:\d*\.)?\d+(?:e[+-]?\d+)?$/i.test(raw) || !Number.isFinite(value)) return fallback;
+    return Math.max(min, Math.min(max, value));
+  }
+  const maxBend = read("bend", 42, 8, 64);
+  const followMs = DEFAULT_FOLLOW_MS + 4 * (7 - read("follow", 7));
+  const speed = 1 + 0.1 * (read("speed", 5) - 5);
+  const damping = DEFAULT_DAMPING + 0.65 * (read("damping", 5) - 5);
+  // A fast follow and slow spring can carry too much momentum on a reversal.
+  // Dissipate that excess sooner without changing the initial velocity.
+  const excessRate = 1000 / (followMs * speed) - 1000 / DEFAULT_FOLLOW_MS;
+  const impulseDamping = 8 + Math.max(0, DEFAULT_DAMPING - damping) + Math.max(0, excessRate) / 2;
+  return { maxBend, followMs, speed, damping, impulseDamping };
+}
+
+// Integrate the previous target up to each input sample, including between two paints.
+function follow(drag, time) {
+  const elapsed = Math.max(0, time - drag.time);
+  const amount = 1 - Math.exp(-elapsed / drag.followMs);
+  drag.time += elapsed;
+  drag.bend += (drag.targetBend - drag.bend) * amount;
+  drag.y += (drag.targetY - drag.y) * amount;
+  drag.velocity = (drag.targetBend - drag.bend) * 1000 / drag.followMs;
+}
 
 module.exports = class ElasticDividers extends Plugin {
   onload() {
@@ -10,74 +42,87 @@ module.exports = class ElasticDividers extends Plugin {
     this.motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     // Observe native resizing without capturing the pointer or changing panel widths.
     this.registerDomEvent(document, "pointerdown", (event) => this.start(event), true);
-    this.registerDomEvent(window, "pointermove", (event) => this.move(event), { passive: true });
+    this.registerDomEvent(window, "pointermove", (event) => this.move(event), { passive: true, capture: true });
     this.registerDomEvent(window, "pointerup", (event) => {
-      if (this.drag?.pointerId !== event.pointerId || this.drag.released != null) return;
-      this.drag.released = performance.now();
-      this.drag.releaseBend = this.drag.bend;
-      this.drag.releaseVelocity = this.drag.velocity;
+      const drag = this.drag;
+      if (!drag || drag.pointerId !== event.pointerId || drag.released != null) return;
+      if (!drag.direction) return this.stop();
+      drag.released = performance.now();
+      follow(drag, drag.released);
+      drag.releaseBend = drag.bend;
+      drag.releaseVelocity = drag.velocity;
       this.schedule();
-    });
+    }, true);
     this.registerDomEvent(window, "pointercancel", (event) => {
       if (this.drag?.pointerId === event.pointerId) this.stop();
+    }, true);
+    this.registerDomEvent(document, "visibilitychange", () => {
+      if (document.hidden) this.stop();
     });
     this.registerDomEvent(window, "blur", () => this.stop());
     this.registerDomEvent(this.motion, "change", () => this.stop());
     const observer = new MutationObserver(() => {
-      if (this.drag && !this.enabled(this.drag.handle)) this.stop();
+      if (this.drag && !this.enabled(this.drag)) this.stop();
     });
     observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
     this.register(() => { observer.disconnect(); this.stop(); });
   }
 
-  enabled(handle) {
+  enabled({ handle, style }) {
     return handle.isConnected && !this.motion.matches
-      && getComputedStyle(handle).getPropertyValue("--quartzflow-elastic-enabled").trim() === "1";
+      && style.getPropertyValue("--quartzflow-elastic-enabled").trim() === "1";
   }
 
   start(event) {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || event.isPrimary === false) return;
     const handle = event.target.closest?.(HANDLE);
-    if (!handle || !this.enabled(handle)) return;
+    if (!handle) return;
+    // Computed style stays live for the enable switch. Snapshot only the motion controls.
+    const style = getComputedStyle(handle);
+    if (!this.enabled({ handle, style })) return;
     this.stop();
     const rect = handle.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
+    const motion = readMotion(style);
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     svg.setAttribute("class", "quartzflow-elastic-line");
     svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("preserveAspectRatio", "none");
     svg.style.width = `${rect.width}px`;
-    svg.style.left = `${-parseFloat(getComputedStyle(handle).borderLeftWidth)}px`;
+    svg.style.left = `${-parseFloat(style.borderLeftWidth)}px`;
     path.setAttribute("fill", "none");
     path.setAttribute("stroke-width", String(rect.width));
     path.setAttribute("stroke-linecap", "round");
     path.setAttribute("vector-effect", "non-scaling-stroke");
     svg.appendChild(path);
     handle.appendChild(svg);
-    handle.classList.add(ACTIVE);
     this.drag = {
-      handle, svg, path, pointerId: event.pointerId,
+      handle, style, svg, path, pointerId: event.pointerId, ...motion,
       origin: event.clientX, lastX: event.clientX, y: event.clientY,
       targetY: event.clientY, direction: 0, bend: 0, targetBend: 0,
       velocity: 0, time: performance.now(), released: null,
     };
-    this.schedule();
   }
 
   move(event) {
     const drag = this.drag;
     if (!drag || drag.pointerId !== event.pointerId || drag.released != null) return;
+    if (!(event.buttons & 1)) return this.stop();
+    follow(drag, performance.now());
     const delta = event.clientX - drag.lastX;
-    if (delta) {
-      const direction = Math.sign(delta);
+    const direction = Math.sign(delta);
+    // Measure a reversal from the last extremum so subpixel jitter cannot reset a long pull.
+    if (delta && (!drag.direction || direction === drag.direction || Math.abs(delta) > REVERSAL_PX)) {
+      if (!drag.direction) drag.handle.classList.add(ACTIVE);
       if (direction !== drag.direction) drag.origin = drag.lastX;
       drag.direction = direction;
       drag.lastX = event.clientX;
       // Soft resistance keeps long drags from stretching the curve across the text.
-      drag.targetBend = 42 * Math.tanh((event.clientX - drag.origin) / 55);
+      drag.targetBend = drag.maxBend * Math.tanh((event.clientX - drag.origin) / 55);
     }
     drag.targetY = event.clientY;
-    this.schedule();
+    if (drag.direction) this.schedule();
   }
 
   schedule() {
@@ -88,23 +133,23 @@ module.exports = class ElasticDividers extends Plugin {
     this.frame = null;
     const drag = this.drag;
     if (!drag) return;
-    if (!this.enabled(drag.handle)) return this.stop();
+    if (!this.enabled(drag)) return this.stop();
     const rect = drag.handle.getBoundingClientRect();
     if (!rect.width || !rect.height) return this.stop();
     if (drag.released != null) {
-      const elapsed = Math.max(0, (time - drag.released) / 1000);
-      if (elapsed >= 1.25 || (Math.abs(drag.releaseBend) < 0.1 && Math.abs(drag.releaseVelocity) < 1)) return this.stop();
-      // Carry the moving line's velocity into a slower, damped rebound.
-      drag.bend = Math.exp(-4.8 * elapsed) * (drag.releaseBend * Math.cos(16 * elapsed)
-        + (drag.releaseVelocity + 4.8 * drag.releaseBend) / 16 * Math.sin(16 * elapsed));
+      // Scale spring time and compensate the velocity term to keep release continuous.
+      const elapsed = Math.max(0, (time - drag.released) / 1000) * drag.speed;
+      const phase = SPRING_FREQUENCY * elapsed;
+      const decay = Math.exp(-(drag.damping + 3 * elapsed) * elapsed);
+      const impulse = drag.releaseVelocity * Math.exp(-drag.impulseDamping * elapsed) / (SPRING_FREQUENCY * drag.speed);
+      const sine = drag.damping * drag.releaseBend / SPRING_FREQUENCY;
+      // Bound all remaining peaks, including when the line is currently crossing zero.
+      if (decay * (Math.hypot(drag.releaseBend, sine) + Math.abs(impulse)) < 0.25) return this.stop();
+      const rebound = decay * (drag.releaseBend * Math.cos(phase) + (sine + impulse) * Math.sin(phase));
+      drag.bend = Math.max(-drag.maxBend, Math.min(drag.maxBend, rebound));
       this.schedule();
     } else {
-      // Time-based following keeps reversals soft at different refresh rates.
-      const follow = 1 - Math.exp(-Math.max(0, time - drag.time) / 55);
-      drag.time = time;
-      drag.bend += (drag.targetBend - drag.bend) * follow;
-      drag.y += (drag.targetY - drag.y) * follow;
-      drag.velocity = (drag.targetBend - drag.bend) / 0.055;
+      follow(drag, time);
       if (Math.abs(drag.targetBend - drag.bend) > 0.02 || Math.abs(drag.targetY - drag.y) > 0.1) {
         this.schedule();
       } else {
@@ -129,7 +174,6 @@ module.exports = class ElasticDividers extends Plugin {
     // Angled ends avoid S-shaped shoulders; equal join handles keep curvature continuous.
     const join = Math.min(y, rect.height - y) / 3;
     drag.svg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
-    drag.svg.setAttribute("preserveAspectRatio", "none");
     drag.path.setAttribute("d", `M ${middle} 0 C ${shoulder} ${y / 3}, ${bow} ${y - join}, ${bow} ${y} C ${bow} ${y + join}, ${shoulder} ${rect.height - (rect.height - y) / 3}, ${middle} ${rect.height}`);
   }
 

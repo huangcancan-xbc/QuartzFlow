@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuartzFlow · Canvas 排版检查</title>
+<style id="host">
+  /* Minimal layout supplied by the host. Load the built theme after it. */
+  * { box-sizing: border-box; }
+  body {
+    --font-text: var(--font-text-theme);
+    --font-interface: var(--font-interface-theme);
+    --font-monospace: var(--font-monospace-theme);
+    --code-white-space: pre-wrap;
+    --canvas-background: var(--background-primary);
+    --canvas-dot-pattern: var(--background-modifier-border);
+  }
+  .canvas-node-container { height: 100%; overflow: hidden; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); background: var(--background-primary); }
+  .canvas-node-content, .markdown-embed-content, .markdown-preview-view { height: 100%; }
+  .markdown-preview-view { display: flex; flex-direction: column; padding-inline: 16px; overflow: hidden; }
+  .markdown-preview-view::before, .markdown-preview-view::after { content: ""; flex: 1 0 min(calc(var(--canvas-node-height) * .1 - 3px), 16px); max-height: 16px; }
+  .markdown-preview-sizer { flex: 1 0 0; }
+  .markdown-rendered { font-family: var(--font-text); line-height: var(--line-height-normal); }
+  .markdown-rendered h2 { color: var(--h2-color); font-size: var(--h2-size); line-height: var(--h2-line-height); }
+  .markdown-rendered p code { color: var(--code-normal); background: var(--code-background); font: var(--code-size) var(--font-monospace); padding: 0.15em 0.3em; border-radius: var(--code-radius); }
+  .markdown-rendered pre { margin: 0; white-space: var(--code-white-space); }
+  .markdown-preview-section .el-pre > pre:only-child { margin: 0; }
+  button { color: var(--text-normal); background: var(--interactive-normal); border: 1px solid var(--background-modifier-border); border-radius: var(--button-radius); padding: 5px 10px; font: inherit; }
+</style>
+<link rel="stylesheet" href="../QuartzFlow/theme.css">
+<style>
+  body { margin: 0; overflow: auto; font-size: 16px; color: var(--text-normal); }
+  header, section { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+  header { padding: 18px; justify-content: space-between; border-bottom: 1px solid var(--background-modifier-border); }
+  main { padding: 32px 12px; background: radial-gradient(var(--canvas-dot-pattern) 1px, transparent 1px) 0 0 / 20px 20px var(--canvas-background); }
+  #details { margin-top: 48px; }
+  .edges { display: none; }
+  /* These connectors match the full-width rows. At smaller widths cards wrap. */
+  @media (min-width: 1560px) {
+    .edges { display: block; margin: auto; color: var(--text-faint); opacity: 0.6; }
+    #details { margin-top: 0; }
+  }
+  body:has(main:target) :is(header, article) { display: none; }
+  section .canvas-node { position: relative; flex: none; height: var(--canvas-node-height); }
+  article { max-width: 740px; margin: 24px auto; padding-inline: 16px; }
+  output { font-size: 14px; color: var(--text-muted); }
+  output.failed { color: var(--code-keyword); }
+</style>
+<body class="theme-light">
+<header>
+  <strong>QuartzFlow · Canvas 排版检查</strong>
+  <output>正在检查…</output>
+  <button type="button">切换明暗</button>
+</header>
+<main id="canvas">
+  <section id="labels"></section>
+  <svg class="edges" aria-hidden="true" width="1520" height="144" viewBox="0 0 1520 144">
+    <path d="M110 144 C110 68 596 88 596 10 M1390 144 C1390 68 596 88 596 10" stroke="currentColor" stroke-width="2" fill="none"/>
+    <path d="M596 0 l-8 13 h16 z" fill="currentColor"/>
+  </svg>
+  <section id="details"></section>
+</main>
+<article class="markdown-reading-view">
+  <div class="markdown-rendered">
+    <h2>普通笔记</h2>
+    <p>行内代码 <code>Photo Album</code> 和下方的代码块应保留各自的样式。</p>
+    <pre><code><span class="token tag">&lt;album&gt;</span>Spring<span class="token tag">&lt;/album&gt;</span></code></pre>
+  </div>
+</article>
+<script>
+  const labels = [
+    [260, 'Photo Index（总目录）'], [280, 'Photo Album 1（春日）'],
+    [300, 'Photo Album 2（海岸线）'], [280, 'Photo Album 3（山野）']
+  ];
+  const details = [
+    [220, 'Cover Photo（封面照片）选用清晨的第一张樱花特写，裁成 3:2 的横幅。'],
+    [220, 'Location Map（拍摄地图）沿河岸标出 3 个取景点，按步行顺序编号。'],
+    [260, 'Photo List（照片清单）按拍摄时间排列原片，记录每张照片的文件名。'],
+    [260, 'Color Palette（配色）从花瓣、树影和天空中各选一种代表色。'],
+    [260, 'Field Notes（现场手记）记录当天的光线、风向和拍摄角度。'],
+    [260, 'Print Sizes（冲印尺寸）为横版和竖版照片分别标注纸张大小。']
+  ];
+  function addCard(row, width, height, label) {
+    const node = document.createElement('div');
+    node.className = 'canvas-node';
+    node.style.width = width + 'px';
+    node.style.setProperty('--canvas-node-height', height + 'px');
+    node.innerHTML = `
+      <div class="canvas-node-container">
+        <div class="canvas-node-content markdown-embed"><div class="markdown-embed-content">
+          <div class="markdown-preview-view markdown-rendered">
+            <div class="markdown-preview-sizer markdown-preview-section">
+              <div class="markdown-preview-pusher"></div>
+              <div class="el-pre"><pre><code></code></pre></div>
+            </div>
+          </div>
+        </div></div>
+      </div>`;
+    node.querySelector('code').textContent = label;
+    document.querySelector(row).append(node);
+  }
+  for (const [width, label] of labels) addCard('#labels', width, 80, label);
+  for (const [width, label] of details) addCard('#details', width, 200, label);
+
+  async function checkCanvas() {
+    await document.fonts.ready;
+    const errors = [];
+    const cards = document.querySelectorAll('.canvas-node');
+    for (const card of cards) {
+      const pre = card.querySelector('pre');
+      const view = card.querySelector('.markdown-preview-view');
+      const range = document.createRange();
+      range.selectNodeContents(pre.querySelector('code'));
+      const text = range.getBoundingClientRect();
+      const box = card.getBoundingClientRect();
+      if (text.bottom > box.bottom || text.right > box.right || text.left < box.left ||
+          text.top < box.top || view.scrollHeight > view.clientHeight + 1 ||
+          pre.scrollWidth > pre.clientWidth || pre.scrollHeight > pre.clientHeight ||
+          (card.closest('#labels') && text.height > parseFloat(getComputedStyle(pre).lineHeight) * 1.5)) {
+        errors.push(pre.textContent.split('（')[0]);
+      }
+      if (getComputedStyle(pre, '::before').content !== 'none') errors.push('卡片装饰');
+    }
+    const note = document.querySelector('article pre');
+    if (getComputedStyle(note, '::before').content === 'none') errors.push('笔记装饰');
+    if (getComputedStyle(note.querySelector('.token')).padding !== '0px') errors.push('语法高亮间距');
+    const sample = cards[0].querySelector('pre');
+    const label = sample.querySelector('code');
+    const original = label.textContent;
+    label.textContent = 'PhotoCollectionThumbnailIndex'.repeat(4);
+    if (sample.scrollWidth > sample.clientWidth) errors.push('长标识符换行');
+    label.textContent = original;
+    const top = getComputedStyle(sample).paddingTop;
+    document.body.classList.add('quartzflow-no-code-dots');
+    if (getComputedStyle(note, '::before').content !== 'none' || getComputedStyle(sample).paddingTop !== top) {
+      errors.push('装饰开关');
+    }
+    document.body.classList.remove('quartzflow-no-code-dots');
+    const result = document.querySelector('output');
+    result.classList.toggle('failed', errors.length > 0);
+    result.textContent = errors.length ? '检查失败 · ' + [...new Set(errors)].join('、') : cards.length + ' 张卡片及正文检查通过';
+    return errors;
+  }
+  function render(dark) {
+    document.body.className = dark ? 'theme-dark' : 'theme-light';
+    checkCanvas();
+  }
+  document.querySelector('button').onclick = () => render(document.body.classList.contains('theme-light'));
+  render(new URLSearchParams(location.search).get('mode') === 'dark');
+</script>
+</body>
+</html>

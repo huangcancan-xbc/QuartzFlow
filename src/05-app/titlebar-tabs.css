@@ -1,24 +1,82 @@
-.workspace-tab-header-container {
-  height: var(--quartzflow-tab-height-effective);
-  background-color: var(--tab-container-background);
-  border-bottom: 1px solid var(--background-modifier-border);
+/* The ribbon, tab strips, sidebar toggles and integrated window controls
+   share this height. Leave the native macOS traffic light offsets intact. */
+body:not(.is-mobile, .mod-macos.is-hidden-frameless) {
+  --header-height: calc(var(--quartzflow-tab-height-effective) + var(--size-4-1));
 }
 
-.workspace-tab-header {
-  height: var(--quartzflow-tab-height-effective);
-  color: var(--tab-text-color);
-  border-radius: var(--tab-radius-active) var(--tab-radius-active) 0 0;
+body:not(.is-mobile) {
+  --tab-outline-color: var(--background-modifier-border);
 }
 
-.workspace-tab-header:hover {
-  color: var(--text-normal);
-  background-color: var(--background-modifier-hover);
+/* Center the controls within the same space above the bottom rule. The
+   host owns horizontal scrolling, drag regions and window button insets. */
+body:not(.is-mobile) :is(.sidebar-toggle-button, .workspace-tab-header-new-tab, .workspace-tab-header-tab-list) {
+  align-items: center;
+  padding-block: 0;
 }
 
-.workspace-tab-header.is-active {
-  color: var(--tab-text-color-active);
-  background-color: var(--background-primary);
-  box-shadow: inset 0 -2px 0 var(--interactive-accent);
+body:not(.is-mobile) :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
+  min-width: 0;
+  margin-block: 0;
+  padding-block: 0;
+  align-items: center;
+}
+
+body:not(.is-mobile) :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-inner {
+  padding-block: var(--size-2-2);
+}
+
+/* Keep the existing indicator on lower splits only. */
+body:not(.is-mobile) :is(.mod-primary-split, .mod-secondary-split) :where(.workspace-tabs:not(.mod-top)) .workspace-tab-header.is-active {
+  box-shadow: inset 0 -2px 0 var(--text-normal);
+}
+
+/* Only the top row of panel icons gets the tinted selection. Keep the
+   native hit area, keyboard outline and the main document tabs intact. */
+body:not(.is-mobile) .mod-sidedock .workspace-tabs.mod-top .workspace-tab-header.is-active {
+  background-color: color-mix(in srgb, var(--quartzflow-gold) 19%, var(--background-primary));
+  border-radius: clamp(5px, var(--radius-m), 9px);
+
+  & .workspace-tab-header-inner-icon {
+    color: color-mix(in srgb, var(--quartzflow-gold) 60%, var(--text-normal));
+    opacity: 1;
+  }
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--quartzflow-gold) 27%, var(--background-primary));
+  }
+}
+
+/* Align the side tools with the note toolbar. A narrow dock can wrap
+   its controls onto a second line without shrinking the hit targets. */
+body:not(.is-mobile) .mod-sidedock .workspace-leaf-content > .nav-header {
+  padding-block: 0;
+
+  & > .nav-buttons-container {
+    min-height: var(--header-height);
+    align-items: center;
+    align-content: center;
+  }
+}
+
+/* Mark the boundary of the native control groups without reserving any
+   additional width or intercepting clicks at the window edge. */
+body:not(.is-mobile) .workspace-ribbon .sidebar-toggle-button::after,
+body.is-hidden-frameless:is(.mod-windows, .mod-linux):not(.is-fullscreen, .starter, .is-popout-modal) .titlebar-button-container.mod-right::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--size-4-2);
+  width: var(--border-width);
+  background-color: var(--background-modifier-border);
+  pointer-events: none;
+}
+
+.workspace-ribbon .sidebar-toggle-button::after {
+  inset-inline-end: 0;
+}
+
+.titlebar-button-container.mod-right::before {
+  inset-inline-start: 0;
 }
 
 .workspace-tab-header-inner-title {
@@ -28,6 +86,14 @@
 .view-header {
   background-color: var(--background-primary);
   border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* A full-height note can shrink its header by a fractional amount.
+   Keep the icon centers aligned with the ribbon and both dock toolbars. */
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
+  flex-shrink: 0;
+  border-bottom: none;
+  box-shadow: inset 0 -1px var(--background-modifier-border);
 }
 
 .view-header-title,

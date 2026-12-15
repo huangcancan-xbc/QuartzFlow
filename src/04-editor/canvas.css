@@ -1,0 +1,31 @@
+/* Cards have their own viewport, adaptive padding and focused scrolling.
+   The embedded editor can live in a separate document. */
+.canvas-node,
+.markdown-source-view.mod-inside-iframe {
+  --p-spacing: 0.55em;
+  --heading-spacing: 0.8em;
+  --h1-size: 1.45em;
+  --h2-size: 1.3em;
+  --h3-size: 1.18em;
+  --code-radius: var(--radius-s);
+  --code-normal: var(--text-normal);
+  --code-background: color-mix(in srgb, var(--text-normal) 8%, transparent);
+  --code-white-space: pre-wrap;
+}
+
+.canvas-node .markdown-rendered pre {
+  margin-block: 0.5em;
+  padding: 0.65em 0.75em;
+  overflow-wrap: anywhere;
+}
+
+.canvas-node .markdown-rendered pre code {
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+
+/* The host chooses the label foreground based on each group's own color. */
+.canvas-group-label {
+  --text-on-accent: white;
+  --text-on-accent-inverted: black;
+}

@@ -7,51 +7,54 @@
   border: 0 none;
 }
 
+body.theme-light .markdown-rendered hr,
+body.theme-light .markdown-source-view .hr.cm-line hr {
+  background-color: #e7e7e7;
+}
+
 .markdown-rendered mark,
 .markdown-source-view .cm-highlight {
-  color: var(--quartzflow-text-normal);
-  background-color: var(--quartzflow-highlight-bg);
-  border-radius: var(--radius-s);
-  padding: 2px 4px;
-  margin-inline: 2px;
+  background-color: var(--highlight-background, var(--text-highlight-bg));
+  border-radius: 2px;
   font-weight: 500;
 }
 
-.markdown-rendered del,
-.markdown-source-view .cm-strikethrough {
-  padding-inline: 1px 2px;
+.markdown-rendered mark {
+  margin-inline: 2px;
+  padding: 2px 4px;
 }
 
-.markdown-rendered img {
-  border-radius: var(--quartzflow-image-radius, 8px);
-  border: 1px dashed var(--quartzflow-border-subtle);
+body.theme-light .markdown-rendered mark {
+  color: #222222;
 }
 
-.markdown-rendered .task-list-item-checkbox,
-.markdown-source-view .task-list-item-checkbox {
-  border-color: var(--quartzflow-border);
-  border-radius: 4px;
+.markdown-rendered,
+.markdown-source-view.mod-cm6 {
+  --image-radius: var(--quartzflow-image-radius, 8px);
 }
 
-.markdown-rendered .task-list-item-checkbox:checked,
-.markdown-source-view .task-list-item-checkbox:checked {
-  background-color: var(--interactive-accent);
-  border-color: var(--interactive-accent);
+.markdown-rendered img:where(:not(.emoji, .canvas-node *)),
+.cm-content .image-embed .image-wrapper img:where(:not(.canvas-node *, .mod-inside-iframe *)) {
+  border-radius: var(--image-radius);
+  border: 1px dashed var(--quartzflow-bg-tertiary);
 }
 
-.metadata-container,
-.metadata-properties,
-.metadata-property {
-  border-color: var(--quartzflow-border-subtle);
+/* Only note properties correspond to Typora's meta block. The Properties
+   sidebar, Bases and embedded notes have their own compact controls. */
+.workspace-leaf-content[data-type="markdown"] > .view-content {
+  --metadata-background: var(--quartzflow-metadata-bg);
+  --metadata-border-radius: 5px;
+  --metadata-border-width: 0;
+  --metadata-padding: 1rem;
+  --metadata-label-font-size: calc(var(--font-preferred-size) * 0.85);
+  --metadata-input-font-size: var(--metadata-label-font-size);
 }
 
-.metadata-container {
-  background: color-mix(in srgb, var(--quartzflow-bg-secondary) 55%, transparent);
-  border-radius: var(--radius-m);
-  padding: 8px 10px;
+.view-content > .markdown-source-view.mod-cm6 .cm-line:has(> .cm-hmd-frontmatter) {
+  line-height: 1.45;
+  background: var(--quartzflow-metadata-bg);
 }
 
-.metadata-property-key,
-.metadata-property-value {
-  color: var(--text-muted);
+.view-content > .markdown-source-view.mod-cm6 .cm-hmd-frontmatter {
+  font-size: 85%;
 }
