@@ -1,7 +1,7 @@
 {
   "id": "quartzflow-elastic-dividers",
   "name": "QuartzFlow 弹性分隔条",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "minAppVersion": "1.12.0",
   "description": "让左右侧栏分隔条随拖动弯曲，在 Style Settings 中调节弯曲幅度、跟手程度、回弹速度和阻尼。",
   "author": "MinBit",

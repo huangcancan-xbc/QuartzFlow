@@ -8,18 +8,39 @@ let reduced = false;
 let frame;
 let clock = 0;
 let observer;
+let resize;
+let rect = { width: 3, height: 800, top: 0 };
+let border = "1px";
+let rectReads = 0;
+let enableReads = 0;
+let viewBoxWrites = 0;
+let pathWrites = 0;
+let nodes = 0;
 let controls = {};
 let styleReads = 0;
 let controlReads = 0;
 const prefix = "--quartzflow-elastic-";
 const classes = new Set();
-const path = { setAttribute(name, value) { this[name] = value; } };
-const svg = { style: {}, setAttribute(name, value) { this[name] = value; }, appendChild() {}, remove() { this.removed = true; } };
+const path = {
+  setAttribute(name, value) {
+    if (name === "d") pathWrites++;
+    this[name] = value;
+  },
+};
+const svg = {
+  style: {},
+  setAttribute(name, value) {
+    if (name === "viewBox") viewBoxWrites++;
+    this[name] = value;
+  },
+  appendChild() {},
+  remove() { this.removed = true; },
+};
 const handle = {
   isConnected: true,
   classList: { add: (name) => classes.add(name), remove: (name) => classes.delete(name) },
   closest: () => handle,
-  getBoundingClientRect: () => ({ width: 3, height: 800, top: 0 }),
+  getBoundingClientRect() { rectReads++; return { ...rect }; },
   appendChild() { svg.removed = false; },
 };
 const context = {
@@ -28,19 +49,36 @@ const context = {
     registerDomEvent(target, name, fn) { listeners.set(name, fn); }
     register(fn) { this.cleanup = fn; }
   } }),
-  document: { body: {}, createElementNS: (_, tag) => tag === "svg" ? svg : path },
-  window: { matchMedia: () => ({ get matches() { return reduced; } }) },
+  document: {
+    body: {},
+    createElementNS(_, tag) { nodes++; return tag === "svg" ? svg : path; },
+  },
+  window: {
+    matchMedia: () => ({ get matches() { return reduced; } }),
+    addEventListener(name, fn, options) {
+      assert.ok(options.passive && options.capture);
+      listeners.set(name, fn);
+    },
+    removeEventListener(name, fn, capture) {
+      if (capture && listeners.get(name) === fn) listeners.delete(name);
+    },
+  },
   MutationObserver: class {
-    constructor(fn) { observer = fn; }
-    observe() {}
-    disconnect() {}
+    constructor(fn) { this.fn = fn; }
+    observe() { observer = this.fn; }
+    disconnect() { observer = null; }
+  },
+  ResizeObserver: class {
+    constructor(fn) { this.fn = fn; }
+    observe() { resize = this.fn; }
+    disconnect() { resize = null; }
   },
   getComputedStyle() {
     styleReads++;
     return {
-      borderLeftWidth: "1px",
+      get borderLeftWidth() { return border; },
       getPropertyValue(name) {
-        if (name === prefix + "enabled") return enabled ? "1" : "";
+        if (name === prefix + "enabled") { enableReads++; return enabled ? "1" : ""; }
         if (!name.startsWith(prefix)) return "";
         controlReads++;
         return String(controls[name.slice(prefix.length)] ?? "");
@@ -61,7 +99,56 @@ const tick = (ms) => { clock += ms; const fn = frame; frame = null; fn?.(clock);
 function checkStopped(reason) {
   assert.equal(plugin.drag, null, reason);
   assert.ok(svg.removed && classes.size === 0 && !frame, reason);
+  assert.ok(!listeners.has("pointermove") && !observer && !resize, reason);
 }
+function curvePoints() {
+  const data = path.d.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi).map(Number);
+  return Array.from({ length: 7 }, (_, i) => data.slice(i * 2, i * 2 + 2));
+}
+
+// Hold the layout steady for two one-second pulls at 60Hz and their full releases.
+assert.ok(!listeners.has("pointermove") && !observer && !resize, "no idle gesture tracking");
+for (let pull = 0; pull < 2; pull++) {
+  dispatch("pointerdown");
+  resize(); // Initial ResizeObserver notification.
+  for (let i = 1; i <= 60; i++) {
+    dispatch("pointermove", { clientX: 300 + i });
+    tick(1000 / 60);
+  }
+  dispatch("pointerup", { clientX: 360, buttons: 0 });
+  assert.ok(!listeners.has("pointermove"), "stop listening for motion as soon as the pointer lifts");
+  for (let i = 0; i < 60 && frame; i++) tick(1000 / 60);
+  checkStopped("finish both repeated pulls");
+}
+assert.equal(nodes, 2, "reuse a single SVG and path");
+assert.equal(viewBoxWrites, 1, "only change the viewport when its dimensions change");
+assert.ok(rectReads <= 4 && enableReads <= 4, "avoid per-frame layout and computed style reads");
+assert.ok(pathWrites > 120, "paint the movement and rebound");
+console.log("Two 60 Hz pulls with release:", { rectReads, enableReads, viewBoxWrites, pathWrites, nodes });
+
+dispatch("pointerdown");
+dispatch("pointermove", { clientX: 340 });
+tick(600);
+rect = { width: 4.5, height: 640, top: 80 };
+border = "1.5px";
+resize();
+tick(16);
+assert.equal(svg.viewBox, "0 0 4.5 640");
+assert.equal(svg.style.left, "-1.5px");
+assert.equal(svg.style.width, "4.5px");
+assert.equal(path["stroke-width"], "4.5");
+assert.deepEqual(curvePoints()[6], [2.25, 640], "resize a held divider with fractional dimensions");
+rect.top = 100;
+dispatch("resize");
+tick(16);
+assert.equal(curvePoints()[3][1], 300, "adjust the grab position when the window layout shifts");
+dispatch("pointerup", { buttons: 0 });
+rect.height = 0;
+resize();
+checkStopped("a collapsed sidebar must cancel the rebound");
+rect = { width: 3, height: 800, top: 0 };
+border = "1px";
+
 dispatch("pointerdown");
 assert.ok(classes.size === 0 && !frame, "pressing the handle must leave the native line visible");
 dispatch("pointerup", { buttons: 0 });
@@ -140,7 +227,7 @@ function flickAtRate(hz) {
   }
   advanceTo(63);
   dispatch("pointerup", { buttons: 0, clientX: 301 });
-  const sample = [plugin.drag.releaseBend, plugin.drag.releaseVelocity];
+  const sample = [plugin.drag.bend, plugin.drag.velocity];
   advanceTo(120);
   tick(0);
   sample.push(plugin.drag.bend);
@@ -258,9 +345,9 @@ function checkFlick(limit, reverse, maxDuration = 2000) {
   }
   dispatch("pointermove", { clientX: -700 });
   dispatch("pointerup", { buttons: 0, clientX: -700 });
-  const { releaseBend, releaseVelocity } = plugin.drag;
+  const { bend, velocity: releaseVelocity } = plugin.drag;
   tick(0.001);
-  const velocity = (plugin.drag.bend - releaseBend) / 0.000001;
+  const velocity = (plugin.drag.bend - bend) / 0.000001;
   assert.ok(Math.abs(velocity / releaseVelocity - 1) < 0.001, "changing speed must preserve release velocity");
   let minimum = 0;
   for (let elapsed = 0; elapsed < maxDuration && plugin.drag; elapsed += 4) {
@@ -299,8 +386,7 @@ for (const y of [-20, 0, 8, 40, 120, 240, 400, 560, 680, 760, 792, 800, 820]) {
     dispatch("pointerdown", { clientY: y });
     dispatch("pointermove", { clientX: 300 + Math.sign(amount) * 1000, clientY: y });
     tick(600);
-    const coordinates = path.d.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi).map(Number);
-    const points = Array.from({ length: 7 }, (_, i) => coordinates.slice(i * 2, i * 2 + 2));
+    const points = curvePoints();
     assert.deepEqual(points[0], [1.5, 0]);
     assert.deepEqual(points[6], [1.5, 800]);
     for (const segment of [points.slice(0, 4), points.slice(3)]) {
@@ -356,4 +442,4 @@ dispatch("pointerdown");
 dispatch("pointermove", { clientX: 340 });
 plugin.cleanup();
 checkStopped("unloading must restore the native divider");
-console.log("Elastic divider checks passed: motion controls, limits, curvature, jitter, short flicks, reversal, momentum, settling, 30–144 Hz, thickness, cleanup, reduced motion.");
+console.log("Elastic divider checks passed: layout, reuse, motion controls, limits, curvature, jitter, short flicks, reversal, momentum, settling, 30–144 Hz, thickness, cleanup, reduced motion.");

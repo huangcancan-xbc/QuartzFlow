@@ -74,38 +74,34 @@ body.is-grabbing .nav-files-container :where(.nav-file-title, .nav-folder-title)
   box-shadow: none !important;
 }
 
-.nav-files-container :where(.nav-file-title, .nav-folder-title):is(.is-being-dragged, :has(.is-being-dragged)),
-.nav-files-container :where(.tree-item, .nav-folder).is-being-dragged > :where(.nav-file-title, .nav-folder-title),
-.nav-files-container :where(.nav-file-title, .nav-folder-title):is(.is-being-dragged-over, :has(.is-being-dragged-over)),
-.nav-files-container :where(.tree-item, .nav-folder).is-being-dragged-over > :where(.nav-file-title, .nav-folder-title),
-.nav-files-container .nav-folder:has(> .nav-folder-children.is-being-dragged-over) > .nav-folder-title,
+/* File and folder titles already use this geometry in rainbow-folders.css.
+   Keep the same fallback for a generic tree row used as the target. */
 .nav-files-container .tree-item.is-being-dragged-over > .tree-item-self {
-  position: relative !important;
-  display: flex !important;
+  position: relative;
+  display: flex;
   box-sizing: border-box !important;
   width: auto !important;
   min-width: 0 !important;
   max-width: none !important;
-  border-radius: var(--quartzflow-radius-base) !important;
 }
 
 /* Drag source: subdued and dashed, never confused with the destination. */
 .nav-files-container :where(.nav-file-title, .nav-folder-title):is(.is-being-dragged, :has(.is-being-dragged)),
 .nav-files-container :where(.tree-item, .nav-folder).is-being-dragged > :where(.nav-file-title, .nav-folder-title) {
+  border-radius: var(--quartzflow-radius-base) !important;
   color: var(--text-muted) !important;
   background: color-mix(in srgb, var(--quartzflow-explorer-accent) 6%, transparent) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--quartzflow-explorer-accent) 42%, transparent) !important;
   opacity: 0.66 !important;
-}
 
-.nav-files-container :where(.nav-file-title, .nav-folder-title):is(.is-being-dragged, :has(.is-being-dragged))::after,
-.nav-files-container :where(.tree-item, .nav-folder).is-being-dragged > :where(.nav-file-title, .nav-folder-title)::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border: 1px dashed color-mix(in srgb, var(--quartzflow-explorer-accent) 62%, transparent);
-  border-radius: 4px;
-  pointer-events: none;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px dashed color-mix(in srgb, var(--quartzflow-explorer-accent) 62%, transparent);
+    border-radius: 4px;
+    pointer-events: none;
+  }
 }
 
 /* Drop target: solid ring, stronger fill, and elevation. */
@@ -113,6 +109,7 @@ body.is-grabbing .nav-files-container :where(.nav-file-title, .nav-folder-title)
 .nav-files-container :where(.tree-item, .nav-folder).is-being-dragged-over > :where(.nav-file-title, .nav-folder-title),
 .nav-files-container .nav-folder:has(> .nav-folder-children.is-being-dragged-over) > .nav-folder-title,
 .nav-files-container .tree-item.is-being-dragged-over > .tree-item-self {
+  border-radius: var(--quartzflow-radius-base) !important;
   color: color-mix(in srgb, var(--quartzflow-explorer-accent) 82%, var(--text-normal)) !important;
   background: linear-gradient(90deg,
     color-mix(in srgb, var(--quartzflow-explorer-accent) 18%, transparent),
@@ -127,9 +124,9 @@ body.is-grabbing .nav-files-container :where(.nav-file-title, .nav-folder-title)
 /* Tint the exact target folder and its subtree without leaking to ancestors. */
 .nav-files-container .nav-folder:is(
   .is-being-dragged-over,
-  :has(> .nav-folder-title.is-being-dragged-over),
-  :has(> .nav-folder-title .is-being-dragged-over),
-  :has(> .nav-folder-children.is-being-dragged-over)
+  :has(> .nav-folder-title.is-being-dragged-over,
+       > .nav-folder-title .is-being-dragged-over,
+       > .nav-folder-children.is-being-dragged-over)
 ) {
   background: linear-gradient(90deg,
     color-mix(in srgb, var(--quartzflow-explorer-accent) 20%, var(--background-primary)),
@@ -138,16 +135,11 @@ body.is-grabbing .nav-files-container :where(.nav-file-title, .nav-folder-title)
   box-shadow:
     inset 4px 0 0 color-mix(in srgb, var(--quartzflow-explorer-accent) 88%, transparent),
     inset 0 0 0 2px color-mix(in srgb, var(--quartzflow-explorer-accent) 62%, transparent) !important;
-}
 
-.nav-files-container .nav-folder:is(
-  .is-being-dragged-over,
-  :has(> .nav-folder-title.is-being-dragged-over),
-  :has(> .nav-folder-title .is-being-dragged-over),
-  :has(> .nav-folder-children.is-being-dragged-over)
-) > .nav-folder-children {
-  background: transparent !important;
-  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--quartzflow-explorer-accent) 46%, transparent) !important;
+  & > .nav-folder-children {
+    background: transparent !important;
+    box-shadow: inset 2px 0 0 color-mix(in srgb, var(--quartzflow-explorer-accent) 46%, transparent) !important;
+  }
 }
 
 /* Root is a separate destination, not an oversized folder row. Suppress it

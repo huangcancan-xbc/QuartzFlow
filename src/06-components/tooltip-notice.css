@@ -16,15 +16,17 @@
     var(--quartzflow-green),
     var(--quartzflow-blue),
     #8e44ad);
+  background:
+    linear-gradient(var(--quartzflow-fill), var(--quartzflow-fill)) padding-box,
+    var(--quartzflow-rainbow-edge) border-box;
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  animation: quartzflow-floating-in 0.12s ease-out;
 }
 
 .tooltip {
+  --quartzflow-fill: color-mix(in srgb, var(--quartzflow-menu-bg) 97%, transparent);
   color: var(--text-normal);
-  background:
-    linear-gradient(color-mix(in srgb, var(--quartzflow-menu-bg) 97%, transparent), color-mix(in srgb, var(--quartzflow-menu-bg) 97%, transparent)) padding-box,
-    var(--quartzflow-rainbow-edge) border-box;
-  border: 1px solid transparent;
-  border-radius: var(--quartzflow-radius-base);
   padding: 7px 10px;
   max-width: min(320px, calc(100vw - 24px));
   overflow-wrap: anywhere;
@@ -39,26 +41,19 @@
     0 10px 30px rgba(var(--quartzflow-shadow-color), var(--quartzflow-modal-shadow-alpha)),
     -6px 0 18px color-mix(in srgb, var(--quartzflow-red) 8%, transparent),
     6px 0 18px color-mix(in srgb, var(--quartzflow-blue) 8%, transparent);
-  animation: quartzflow-floating-in 0.12s ease-out;
 }
 
-.popover.hover-popover,
 .popover.hover-popover .markdown-embed {
   background-color: var(--modal-background);
 }
 
 .popover.hover-popover {
+  --quartzflow-fill: var(--modal-background);
   overflow: hidden;
-  background:
-    linear-gradient(var(--modal-background), var(--modal-background)) padding-box,
-    var(--quartzflow-rainbow-edge) border-box;
-  border: 1px solid transparent;
-  border-radius: var(--radius-m);
   box-shadow:
     0 16px 48px rgba(var(--quartzflow-shadow-color), var(--quartzflow-modal-shadow-alpha)),
     -8px 0 24px color-mix(in srgb, var(--quartzflow-red) 8%, transparent),
     8px 0 24px color-mix(in srgb, var(--quartzflow-blue) 8%, transparent);
-  animation: quartzflow-floating-in 0.12s ease-out;
 }
 
 .popover.hover-popover::before {

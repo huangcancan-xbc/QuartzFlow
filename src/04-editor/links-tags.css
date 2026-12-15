@@ -40,15 +40,13 @@ body.quartzflow-bold-links {
 
 /* Reserve the icon width plus a half-em gap after the label. */
 .markdown-rendered a.external-link,
-.markdown-rendered .external-link,
-.markdown-source-view .external-link {
+:is(.markdown-rendered, .markdown-source-view) .external-link {
   padding-inline-end: 1.25em;
   background-position: right center;
   background-size: 0.75em;
 }
 
-.markdown-rendered .external-link:dir(rtl),
-.markdown-source-view .external-link:dir(rtl) {
+:is(.markdown-rendered, .markdown-source-view) .external-link:dir(rtl) {
   background-position: left center;
 }
 

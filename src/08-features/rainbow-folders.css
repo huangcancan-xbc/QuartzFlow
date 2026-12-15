@@ -11,18 +11,9 @@
 }
 
 .nav-folder-children .nav-folder-title-content::before {
-  content: "";
-  display: inline-block;
   width: 16px;
   height: 16px;
-  margin-right: 6px;
   background-color: var(--quartzflow-folder-accent, #95a5a6);
-  -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2.165 19.551c.186.28.499.449.835.449h15c.4 0 .762-.238.919-.606l3-7A.998.998 0 0 0 21 11h-1V8c0-1.103-.897-2-2-2h-6.655L8.789 4H4c-1.103 0-2 .897-2 2v13h.007a1 1 0 0 0 .158.551zM18 8v3H6c-.4 0-.762.238-.919.606L4 14.129V8h14z"></path></svg>');
-  mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2.165 19.551c.186.28.499.449.835.449h15c.4 0 .762-.238.919-.606l3-7A.998.998 0 0 0 21 11h-1V8c0-1.103-.897-2-2-2h-6.655L8.789 4H4c-1.103 0-2 .897-2 2v13h.007a1 1 0 0 0 .158.551zM18 8v3H6c-.4 0-.762.238-.919.606L4 14.129V8h14z"></path></svg>');
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
   opacity: 0.7;
 }
 
@@ -54,17 +45,6 @@
   align-self: stretch !important;
 }
 
-/* Obsidian's virtualized list adds a leading placeholder, so the first
-   visible top-level folder is nth-child(2). */
-.nav-files-container > div > .tree-item.nav-folder:nth-child(8n+2) { --quartzflow-folder-accent: #e74c3c; }
-.nav-files-container > div > .tree-item.nav-folder:nth-child(8n+3) { --quartzflow-folder-accent: #e67e22; }
-.nav-files-container > div > .tree-item.nav-folder:nth-child(8n+4) { --quartzflow-folder-accent: #f1c40f; }
-.nav-files-container > div > .tree-item.nav-folder:nth-child(8n+5) { --quartzflow-folder-accent: #2ecc71; }
-.nav-files-container > div > .tree-item.nav-folder:nth-child(8n+6) { --quartzflow-folder-accent: #1abc9c; }
-.nav-files-container > div > .tree-item.nav-folder:nth-child(8n+7) { --quartzflow-folder-accent: #3498db; }
-.nav-files-container > div > .tree-item.nav-folder:nth-child(8n+8) { --quartzflow-folder-accent: #8e44ad; }
-.nav-files-container > div > .tree-item.nav-folder:nth-child(8n+9) { --quartzflow-folder-accent: #607d8b; }
-
 .nav-files-container > div > .tree-item.nav-folder {
   background: var(--background-primary-alt);
   border: 1px solid var(--background-modifier-border);
@@ -73,44 +53,74 @@
   margin: 7px 4px;
   overflow: hidden;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-}
 
-.nav-files-container > div > .tree-item.nav-folder > .nav-folder-title {
-  color: color-mix(in srgb, var(--quartzflow-folder-accent, #5d6d7e) 70%, var(--text-normal));
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  margin: 0;
-  padding: 7px 10px 7px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.4;
-}
+  /* Obsidian's virtualized list adds a leading placeholder, so the first
+     visible top-level folder is nth-child(2). */
+  &:nth-child(8n+2) { --quartzflow-folder-accent: #e74c3c; }
+  &:nth-child(8n+3) { --quartzflow-folder-accent: #e67e22; }
+  &:nth-child(8n+4) { --quartzflow-folder-accent: #f1c40f; }
+  &:nth-child(8n+5) { --quartzflow-folder-accent: #2ecc71; }
+  &:nth-child(8n+6) { --quartzflow-folder-accent: #1abc9c; }
+  &:nth-child(8n+7) { --quartzflow-folder-accent: #3498db; }
+  &:nth-child(8n+8) { --quartzflow-folder-accent: #8e44ad; }
+  &:nth-child(8n+9) { --quartzflow-folder-accent: #607d8b; }
 
-.nav-files-container > div > .tree-item.nav-folder > .nav-folder-title.is-active {
-  background: color-mix(in srgb, var(--quartzflow-folder-accent) 8%, transparent);
-}
+  & > .nav-folder-title {
+    color: color-mix(in srgb, var(--quartzflow-folder-accent, #5d6d7e) 70%, var(--text-normal));
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 7px 10px 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
 
-.nav-files-container > div > .tree-item.nav-folder > .nav-folder-title + .nav-folder-children {
-  background: transparent;
-  border: none;
-  margin: 0;
-  padding: 2px 6px 6px 20px;
-}
+    &.is-active {
+      background: color-mix(in srgb, var(--quartzflow-folder-accent) 8%, transparent);
+    }
+  }
 
-.nav-files-container > div > .tree-item.nav-folder > .nav-folder-title + .nav-folder-children .nav-file-title {
-  color: var(--text-muted);
-  border-radius: 4px;
-  padding: 4px 8px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-}
+  & > .nav-folder-title + .nav-folder-children {
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: 2px 6px 6px 20px;
 
-.nav-files-container > div > .tree-item.nav-folder > .nav-folder-title + .nav-folder-children .nav-file-title.is-active {
-  color: var(--text-normal);
-  background: color-mix(in srgb, var(--quartzflow-folder-accent) 12%, transparent);
-  box-shadow: none;
+    & :is(.nav-file-title, .nav-folder-title) {
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    & .nav-file-title {
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    & .nav-file-title.is-active {
+      color: var(--text-normal);
+      background: color-mix(in srgb, var(--quartzflow-folder-accent) 12%, transparent);
+      box-shadow: none;
+    }
+
+    & .nav-folder-title {
+      color: color-mix(in srgb, var(--quartzflow-folder-accent) 70%, var(--text-normal));
+      font-weight: 600;
+    }
+
+    & .tree-item-icon {
+      color: color-mix(in srgb, var(--quartzflow-folder-accent, var(--text-muted)) 70%, var(--text-normal));
+      opacity: 0.85;
+    }
+  }
+
+  & .nav-folder .nav-folder-title {
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+  }
 }
 
 .nav-files-container .nav-file-title.is-active::before {
@@ -122,25 +132,6 @@
   height: 2px;
   background-image: linear-gradient(to right, var(--quartzflow-folder-accent, var(--quartzflow-gold)), transparent 90%);
   pointer-events: none;
-}
-
-.nav-files-container > div > .tree-item.nav-folder > .nav-folder-title + .nav-folder-children .nav-folder-title {
-  color: color-mix(in srgb, var(--quartzflow-folder-accent) 70%, var(--text-normal));
-  border-radius: 4px;
-  padding: 4px 8px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.nav-files-container > div > .tree-item.nav-folder > .nav-folder-title + .nav-folder-children .tree-item-icon {
-  color: color-mix(in srgb, var(--quartzflow-folder-accent, var(--text-muted)) 70%, var(--text-normal));
-  opacity: 0.85;
-}
-
-.nav-files-container > div > .tree-item.nav-folder .nav-folder .nav-folder-title {
-  background: transparent;
-  border: none;
-  border-radius: 4px;
 }
 
 .nav-files-container .nav-folder-children .nav-folder-children {

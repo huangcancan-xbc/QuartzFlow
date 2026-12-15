@@ -2,26 +2,13 @@
 // 用法：
 //   node scripts/audit.mjs                    基础审计
 //   node scripts/audit.mjs --app-css <path>   追加：选择器类名与 Obsidian app.css 对比
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { FONTS, ROOT, readModules } from "./theme-source.mjs";
 
-const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const SRC = join(ROOT, "src");
-const FONTS = join(ROOT, "QuartzFlow", "fonts");
 const MANIFEST = join(ROOT, "QuartzFlow", "manifest.json");
 const i = process.argv.indexOf("--app-css");
 const APP_CSS = i > -1 ? process.argv[i + 1] : null;
-
-function collect(dir) {
-  const files = [];
-  for (const entry of readdirSync(dir).sort()) {
-    const full = join(dir, entry);
-    if (statSync(full).isDirectory()) files.push(...collect(full));
-    else if (entry.endsWith(".css")) files.push(full);
-  }
-  return files;
-}
 
 // 注释替换为空格（保留换行，行号不变）
 function stripComments(text) {
@@ -88,10 +75,9 @@ function parseCss(text) {
   return rules;
 }
 
-const modules = collect(SRC).map((f) => {
-  const raw = readFileSync(f, "utf8");
+const modules = readModules().map(({ rel, raw }) => {
   const text = stripComments(raw);
-  return { rel: relative(SRC, f).replaceAll("\\", "/"), raw, text, rules: parseCss(text) };
+  return { rel, raw, text, rules: parseCss(text) };
 });
 
 const F = {
@@ -242,3 +228,12 @@ if (APP_CSS) {
   rows(F.unknownClasses, ["class", "likelyPlugin"]);
 }
 console.log(out.join("\n"));
+
+// Only fail on definite packaging errors. Selector depth and unused variables
+// are advisory because Obsidian and plugins also consume the theme.
+if ([F.braces, F.dupDecls, F.remote, F.importRules, F.appScheme, F.relativeUrls,
+  F.fontMissing, F.fontDeadFiles].some(list => list.length) ||
+  !F.settings?.hasName || !F.settings.hasId || !F.settings.hasSettings ||
+  !F.manifest.nameMatchesFolder || !F.manifest.semverOk) {
+  process.exitCode = 1;
+}

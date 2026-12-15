@@ -39,18 +39,42 @@ module.exports = class ElasticDividers extends Plugin {
   onload() {
     this.drag = null;
     this.frame = null;
+    this.rect = null;
     this.motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    this.move = this.move.bind(this);
+    this.draw = this.draw.bind(this);
+    // Only one divider can be active. Keep its decoration detached between drags.
+    this.svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    this.svg.setAttribute("class", "quartzflow-elastic-line");
+    this.svg.setAttribute("aria-hidden", "true");
+    this.svg.setAttribute("preserveAspectRatio", "none");
+    this.path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    this.path.setAttribute("fill", "none");
+    this.path.setAttribute("stroke-linecap", "round");
+    this.path.setAttribute("vector-effect", "non-scaling-stroke");
+    this.svg.appendChild(this.path);
+
+    const refresh = () => {
+      if (!this.drag) return;
+      if (!this.measure(this.drag)) return this.stop();
+      if (this.drag.direction) this.schedule();
+    };
+    this.resize = new ResizeObserver(refresh);
+    this.changes = new MutationObserver(refresh);
+    this.registerDomEvent(window, "resize", refresh);
     // Observe native resizing without capturing the pointer or changing panel widths.
     this.registerDomEvent(document, "pointerdown", (event) => this.start(event), true);
-    this.registerDomEvent(window, "pointermove", (event) => this.move(event), { passive: true, capture: true });
     this.registerDomEvent(window, "pointerup", (event) => {
       const drag = this.drag;
       if (!drag || drag.pointerId !== event.pointerId || drag.released != null) return;
       if (!drag.direction) return this.stop();
+      window.removeEventListener("pointermove", this.move, true);
       drag.released = performance.now();
       follow(drag, drag.released);
       drag.releaseBend = drag.bend;
-      drag.releaseVelocity = drag.velocity;
+      drag.sine = drag.damping * drag.bend / SPRING_FREQUENCY;
+      drag.amplitude = Math.hypot(drag.bend, drag.sine);
+      drag.impulse = drag.velocity / (SPRING_FREQUENCY * drag.speed);
       this.schedule();
     }, true);
     this.registerDomEvent(window, "pointercancel", (event) => {
@@ -61,16 +85,23 @@ module.exports = class ElasticDividers extends Plugin {
     });
     this.registerDomEvent(window, "blur", () => this.stop());
     this.registerDomEvent(this.motion, "change", () => this.stop());
-    const observer = new MutationObserver(() => {
-      if (this.drag && !this.enabled(this.drag)) this.stop();
-    });
-    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    this.register(() => { observer.disconnect(); this.stop(); });
+    this.register(() => this.stop());
   }
 
-  enabled({ handle, style }) {
-    return handle.isConnected && !this.motion.matches
-      && style.getPropertyValue("--quartzflow-elastic-enabled").trim() === "1";
+  // The handle moves horizontally with its parent. Only layout changes affect its local curve.
+  measure({ handle, style }) {
+    if (!handle.isConnected || this.motion.matches ||
+        style.getPropertyValue("--quartzflow-elastic-enabled").trim() !== "1") return false;
+    const rect = handle.getBoundingClientRect();
+    if (!rect.width || !rect.height) return false;
+    if (!this.rect || rect.width !== this.rect.width || rect.height !== this.rect.height) {
+      this.svg.style.width = `${rect.width}px`;
+      this.path.setAttribute("stroke-width", String(rect.width));
+      this.svg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
+    }
+    this.svg.style.left = `${-parseFloat(style.borderLeftWidth)}px`;
+    this.rect = rect;
+    return true;
   }
 
   start(event) {
@@ -79,30 +110,18 @@ module.exports = class ElasticDividers extends Plugin {
     if (!handle) return;
     // Computed style stays live for the enable switch. Snapshot only the motion controls.
     const style = getComputedStyle(handle);
-    if (!this.enabled({ handle, style })) return;
+    if (!this.measure({ handle, style })) return;
     this.stop();
-    const rect = handle.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const motion = readMotion(style);
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    svg.setAttribute("class", "quartzflow-elastic-line");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("preserveAspectRatio", "none");
-    svg.style.width = `${rect.width}px`;
-    svg.style.left = `${-parseFloat(style.borderLeftWidth)}px`;
-    path.setAttribute("fill", "none");
-    path.setAttribute("stroke-width", String(rect.width));
-    path.setAttribute("stroke-linecap", "round");
-    path.setAttribute("vector-effect", "non-scaling-stroke");
-    svg.appendChild(path);
-    handle.appendChild(svg);
     this.drag = {
-      handle, style, svg, path, pointerId: event.pointerId, ...motion,
+      handle, style, pointerId: event.pointerId, ...readMotion(style),
       origin: event.clientX, lastX: event.clientX, y: event.clientY,
       targetY: event.clientY, direction: 0, bend: 0, targetBend: 0,
       velocity: 0, time: performance.now(), released: null,
     };
+    this.resize.observe(handle, { box: "border-box" });
+    this.changes.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    this.changes.observe(handle, { attributes: true, attributeFilter: ["style"] });
+    window.addEventListener("pointermove", this.move, { passive: true, capture: true });
   }
 
   move(event) {
@@ -114,7 +133,10 @@ module.exports = class ElasticDividers extends Plugin {
     const direction = Math.sign(delta);
     // Measure a reversal from the last extremum so subpixel jitter cannot reset a long pull.
     if (delta && (!drag.direction || direction === drag.direction || Math.abs(delta) > REVERSAL_PX)) {
-      if (!drag.direction) drag.handle.classList.add(ACTIVE);
+      if (!drag.direction) {
+        drag.handle.appendChild(this.svg);
+        drag.handle.classList.add(ACTIVE);
+      }
       if (direction !== drag.direction) drag.origin = drag.lastX;
       drag.direction = direction;
       drag.lastX = event.clientX;
@@ -126,26 +148,23 @@ module.exports = class ElasticDividers extends Plugin {
   }
 
   schedule() {
-    if (this.frame == null) this.frame = requestAnimationFrame((time) => this.draw(time));
+    if (this.frame == null) this.frame = requestAnimationFrame(this.draw);
   }
 
   draw(time) {
     this.frame = null;
     const drag = this.drag;
     if (!drag) return;
-    if (!this.enabled(drag)) return this.stop();
-    const rect = drag.handle.getBoundingClientRect();
-    if (!rect.width || !rect.height) return this.stop();
+    if (!drag.handle.isConnected) return this.stop();
     if (drag.released != null) {
       // Scale spring time and compensate the velocity term to keep release continuous.
       const elapsed = Math.max(0, (time - drag.released) / 1000) * drag.speed;
       const phase = SPRING_FREQUENCY * elapsed;
       const decay = Math.exp(-(drag.damping + 3 * elapsed) * elapsed);
-      const impulse = drag.releaseVelocity * Math.exp(-drag.impulseDamping * elapsed) / (SPRING_FREQUENCY * drag.speed);
-      const sine = drag.damping * drag.releaseBend / SPRING_FREQUENCY;
+      const impulse = drag.impulse * Math.exp(-drag.impulseDamping * elapsed);
       // Bound all remaining peaks, including when the line is currently crossing zero.
-      if (decay * (Math.hypot(drag.releaseBend, sine) + Math.abs(impulse)) < 0.25) return this.stop();
-      const rebound = decay * (drag.releaseBend * Math.cos(phase) + (sine + impulse) * Math.sin(phase));
+      if (decay * (drag.amplitude + Math.abs(impulse)) < 0.25) return this.stop();
+      const rebound = decay * (drag.releaseBend * Math.cos(phase) + (drag.sine + impulse) * Math.sin(phase));
       drag.bend = Math.max(-drag.maxBend, Math.min(drag.maxBend, rebound));
       this.schedule();
     } else {
@@ -158,6 +177,7 @@ module.exports = class ElasticDividers extends Plugin {
         drag.velocity = 0;
       }
     }
+    const rect = this.rect;
     const middle = rect.width / 2;
     const position = Math.max(0, Math.min(1, (drag.y - rect.top) / rect.height));
     const edgeZone = 0.3;
@@ -173,8 +193,7 @@ module.exports = class ElasticDividers extends Plugin {
     const shoulder = middle + bend * 2 / 3;
     // Angled ends avoid S-shaped shoulders; equal join handles keep curvature continuous.
     const join = Math.min(y, rect.height - y) / 3;
-    drag.svg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
-    drag.path.setAttribute("d", `M ${middle} 0 C ${shoulder} ${y / 3}, ${bow} ${y - join}, ${bow} ${y} C ${bow} ${y + join}, ${shoulder} ${rect.height - (rect.height - y) / 3}, ${middle} ${rect.height}`);
+    this.path.setAttribute("d", `M ${middle} 0 C ${shoulder} ${y / 3}, ${bow} ${y - join}, ${bow} ${y} C ${bow} ${y + join}, ${shoulder} ${rect.height - (rect.height - y) / 3}, ${middle} ${rect.height}`);
   }
 
   stop() {
@@ -182,7 +201,10 @@ module.exports = class ElasticDividers extends Plugin {
     this.frame = null;
     if (this.drag) {
       this.drag.handle.classList.remove(ACTIVE);
-      this.drag.svg.remove();
+      window.removeEventListener("pointermove", this.move, true);
+      this.resize.disconnect();
+      this.changes.disconnect();
+      this.svg.remove();
       this.drag = null;
     }
   }

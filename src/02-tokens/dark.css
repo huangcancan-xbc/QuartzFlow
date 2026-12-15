@@ -4,7 +4,7 @@ body.theme-dark {
   --quartzflow-yellow: #ffd25a;
   --quartzflow-green: #42e85f;
   --quartzflow-red: #ff6f67;
-  --quartzflow-gold: var(--quartzflow-accent, #e0b665);
+  --quartzflow-default-gold: #e0b665;
   --quartzflow-link-color: var(--quartzflow-link, #e5be76);
   --quartzflow-code-orange: var(--quartzflow-code-accent, #ff9a3d);
   --quartzflow-code-link: #66d9ff;
@@ -26,7 +26,6 @@ body.theme-dark {
   --quartzflow-heading-link: var(--quartzflow-link-color);
   --quartzflow-bg-primary: var(--quartzflow-dark-bg, #000000);
   --quartzflow-bg-primary-alt: #08090b;
-  --quartzflow-bg-secondary: var(--quartzflow-bg-primary);
   --quartzflow-bg-secondary-alt: #15181d;
   --quartzflow-bg-tertiary: #1c2026;
   --quartzflow-text-normal: #d7dadd;
@@ -37,9 +36,8 @@ body.theme-dark {
   --quartzflow-border: #2b3038;
   --quartzflow-border-subtle: #1d2229;
   --quartzflow-highlight-bg: var(--quartzflow-highlight-color, #16351f);
-  --quartzflow-code-bg: color-mix(in srgb, #090b0e calc(var(--quartzflow-code-bg-strength, 1) * 100%), var(--quartzflow-bg-primary));
+  --quartzflow-code-surface: #090b0e;
   --quartzflow-code-border: var(--quartzflow-border-subtle);
-  --quartzflow-blockquote-accent-color: var(--quartzflow-blockquote-accent, #e0b665);
   --quartzflow-blockquote-bg: #0d0f12;
   --quartzflow-blockquote-text: var(--text-normal);
   --quartzflow-table-alt-bg: #08090b;
@@ -48,8 +46,5 @@ body.theme-dark {
   --quartzflow-table-header-hover-bg: #191e25;
   --quartzflow-menu-bg: #090b0e;
   --quartzflow-modal-bg: #0b0d10;
-  --quartzflow-input-bg: #08090b;
-  --quartzflow-hover-bg: #15181d;
   --quartzflow-active-bg: #241d12;
-  --quartzflow-shadow-color: 0, 0, 0;
 }

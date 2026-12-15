@@ -7,6 +7,13 @@ body {
   --quartzflow-yellow: #ffbd2e;
   --quartzflow-green: #27c93f;
   --quartzflow-red: #ff5f56;
+  --quartzflow-bg-secondary: var(--quartzflow-bg-primary);
+  --quartzflow-input-bg: var(--quartzflow-bg-primary-alt);
+  --quartzflow-hover-bg: var(--quartzflow-bg-secondary-alt);
+  --quartzflow-shadow-color: 0, 0, 0;
+  --quartzflow-gold: var(--quartzflow-accent, var(--quartzflow-default-gold));
+  --quartzflow-blockquote-accent-color: var(--quartzflow-blockquote-accent, var(--quartzflow-default-gold));
+  --quartzflow-code-bg: color-mix(in srgb, var(--quartzflow-code-surface) calc(var(--quartzflow-code-bg-strength, 1) * 100%), var(--quartzflow-bg-primary));
   --quartzflow-selected-bg: var(--quartzflow-active-bg);
   --quartzflow-heading-1-decoration: var(--quartzflow-blue);
   --quartzflow-heading-2-decoration: var(--quartzflow-yellow);
